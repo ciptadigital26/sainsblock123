@@ -92,16 +92,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg
 .jt{display:flex;justify-content:space-between;font-size:14px;color:#BDEBFF;margin-bottom:10px}
 .track{position:relative;height:16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);margin:18px 14px 6px}
 .track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#00E676,#00E5FF,#7C4DFF);box-shadow:0 0 12px rgba(0,229,255,.7);transition:width 1s}
-.track .dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);transform:translate(-50%,-50%)}
+.track .dot{position:absolute;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);transform:translate(-50%,-50%)}
 .track .dot.on{background:#FFD600;box-shadow:0 0 6px #FFD600}
+.track .dot.ms{width:12px;height:12px;border:2px solid #fff}
 .track .rk{position:absolute;top:50%;font-size:28px;transform:translate(-50%,-62%) rotate(45deg);transition:left 1s;filter:drop-shadow(0 0 8px rgba(255,109,0,.8))}
 .track .goal{position:absolute;right:-14px;top:50%;transform:translateY(-55%);font-size:22px}
 .foot{text-align:center;color:#9FA8DA;font-size:12px;margin-top:16px}
 
 /* map */
-.tier{border-radius:18px;padding:10px 14px;text-align:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:18px;background:color-mix(in srgb,var(--tier) 25%,transparent);border:2px solid var(--tier);box-shadow:0 0 16px color-mix(in srgb,var(--tier) 50%,transparent);margin:6px 0 14px}
+.tier small{font-family:'Nunito',system-ui,sans-serif;font-size:13px;color:#eee}
+.tier{border-radius:18px;padding:10px 14px;margin-top:22px !important;text-align:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:18px;background:color-mix(in srgb,var(--tier) 25%,transparent);border:2px solid var(--tier);box-shadow:0 0 16px color-mix(in srgb,var(--tier) 50%,transparent);margin:6px 0 14px}
 .path{position:relative;display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
-.path::before{content:'';position:absolute;left:50%;top:20px;bottom:20px;border-left:4px dashed rgba(0,229,255,.35);transform:translateX(-50%)}
+.path::before{content:'';position:absolute;left:50%;top:20px;bottom:20px;border-left:4px dashed color-mix(in srgb,var(--pathc,#00E5FF) 45%,transparent);transform:translateX(-50%)}
 .node{position:relative;width:84%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:22px;border:1.5px solid rgba(255,255,255,.4);background:rgba(20,14,60,.72);color:#fff;cursor:pointer;text-align:left;font-family:'Nunito',system-ui,sans-serif;backdrop-filter:blur(8px);box-shadow:0 5px 0 rgba(0,0,0,.35)}
 .node:active{transform:translateY(3px)}
 .node.l{margin-right:auto}.node.r{margin-left:auto}.node.c{margin:0 auto}
@@ -165,7 +167,7 @@ table.sk td:last-child{text-align:right;color:#FFD600;white-space:nowrap}
 .hav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(160deg,#7C4DFF,#00E5FF);box-shadow:0 0 0 2px #fff8;flex:none}
 .hav.jump{animation:jump .8s}
 @keyframes jump{0%,100%{transform:none}30%{transform:translateY(-22px) rotate(-12deg) scale(1.15)}55%{transform:translateY(0) scale(.95)}75%{transform:translateY(-10px) rotate(8deg)}}
-#board{width:var(--bs);height:var(--bs);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:4px;padding:7px;margin:12px auto 0;border-radius:22px;background:rgba(10,8,40,.6);border:2px solid rgba(0,229,255,.5);box-shadow:0 0 26px rgba(0,229,255,.3),inset 0 0 26px rgba(124,77,255,.3);touch-action:none;flex:none}
+#board{width:var(--bs);height:var(--bs);display:grid;gap:4px;padding:7px;margin:12px auto 0;border-radius:22px;background:rgba(10,8,40,.6);border:2px solid rgba(0,229,255,.5);box-shadow:0 0 26px rgba(0,229,255,.3),inset 0 0 26px rgba(124,77,255,.3);touch-action:none;flex:none}
 .cell{position:relative;border-radius:22%;background:rgba(255,255,255,.07);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
 .cell.pv::before,.cell.bad::before{content:'';position:absolute;inset:0;border-radius:22%;z-index:2}
 .cell.pv::before{background:var(--c);opacity:.5;box-shadow:0 0 12px var(--c)}
@@ -391,7 +393,231 @@ Q(97,10,T7,'Itik getah mainan diletakkan di dalam air. Apakah akan berlaku?',['T
 Q(98,10,T8,'Lilin yang sedang menyala ialah...',['Sumber cahaya','Bayang-bayang','Sumber air','Cermin'],'A','Lilin yang menyala mengeluarkan cahaya, jadi ia sumber cahaya.','🕯️');
 Q(99,10,T9,'Air hujan yang ditadah boleh digunakan untuk...',['Dibuang begitu sahaja','Menyiram pokok','Dibiarkan membazir','Dibaling ke kawan'],'B','Air hujan boleh digunakan semula untuk menyiram pokok.','🪴');
 Q(100,10,T1,'Mata, telinga, hidung, lidah dan kulit dipanggil...',['Organ pernafasan','Bahan','Haiwan','Organ deria'],'D','Kelima-lima organ ini ialah organ deria.','🧒');
-// FASA 2 AKAN DISAMBUNG DI SINI (soalan Level 11-30)
+/* ================= FASA 2: TAHAP SEDERHANA (TAHUN 2) ================= */
+const U1='Manusia Membiak & Membesar',U2='Haiwan Membiak',U3='Kitar Hidup Haiwan',U4='Kepentingan Tumbuhan & Percambahan',U5='Tumbesaran Tumbuhan',U6='Terang & Gelap',U7='Bahan Larut & Tidak Larut',U8='Bumi: Air & Udara',U9='Peraturan Bilik Sains';
+// Level 11: Manusia
+Q(101,11,U1,'Manusia membiak dengan cara...',['Bertelur','Melahirkan anak','Bercambah','Bertunas'],'B','Manusia membiak dengan melahirkan anak.','👶');
+Q(102,11,U1,'Apakah perubahan yang berlaku apabila bayi membesar menjadi kanak-kanak?',['Badan menjadi lebih kecil','Tinggi dan berat bertambah','Tinggi berkurang','Tiada perubahan'],'B','Semasa membesar, tinggi, berat dan saiz badan bertambah.','📏');
+Q(103,11,U1,'Susunan peringkat tumbesaran manusia yang betul ialah...',['Bayi, kanak-kanak, remaja, dewasa','Dewasa, bayi, remaja, kanak-kanak','Remaja, bayi, dewasa, kanak-kanak','Kanak-kanak, bayi, dewasa, remaja'],'A','Manusia membesar daripada bayi, kanak-kanak, remaja hingga dewasa.','🧒');
+Q(104,11,U1,'Mengapakah baju lama kita menjadi sendat?',['Baju mengecut sendiri','Baju itu basah','Badan kita sudah membesar','Baju itu baharu'],'C','Badan kita membesar, jadi baju lama menjadi kecil.','👕');
+Q(105,11,U1,'Ciri seperti warna kulit dan bentuk rambut diwarisi daripada...',['Kawan','Guru','Jiran','Ibu bapa'],'D','Anak mewarisi ciri daripada ibu bapa.','👨‍👩‍👧');
+Q(106,11,U1,'Kadar tumbesaran setiap orang adalah...',['Sama','Berbeza','Berhenti pada umur 5 tahun','Tidak berubah'],'B','Setiap orang membesar pada kadar yang berbeza.','📊');
+Q(107,11,U1,'Manakah ciri yang boleh diwarisi daripada ibu bapa?',['Rambut kerinting','Parut di tangan','Rambut yang dipotong pendek','Kuku yang dicat'],'A','Rambut kerinting ialah ciri yang diwarisi daripada ibu bapa.','🧬');
+Q(108,11,U1,'Manakah perubahan yang dialami oleh kanak-kanak semasa membesar?',['Mata bertukar menjadi tiga','Gigi susu diganti dengan gigi kekal','Tangan menjadi sayap','Kaki menjadi pendek'],'B','Semasa membesar, gigi susu tanggal dan diganti dengan gigi kekal.','🦷');
+Q(109,11,U1,'Apakah yang perlu kita lakukan untuk membesar dengan sihat?',['Tidur lewat setiap malam','Makan gula-gula sahaja','Makan makanan seimbang','Tidak bersenam'],'C','Makanan seimbang, rehat dan senaman membantu kita membesar dengan sihat.','🥗');
+Q(110,11,U1,'Bayi yang baru lahir mendapat makanan daripada...',['Nasi goreng','Roti','Daging','Susu'],'D','Bayi minum susu untuk membesar.','🍼');
+// Level 12: Haiwan Membiak
+Q(111,12,U2,'Manakah haiwan yang bertelur?',['Kucing','Lembu','Ayam','Kambing'],'C','Ayam membiak dengan bertelur.','🥚');
+Q(112,12,U2,'Manakah haiwan yang melahirkan anak?',['Penyu','Kucing','Itik','Buaya'],'B','Kucing membiak dengan melahirkan anak.','🐱');
+Q(113,12,U2,'Haiwan manakah yang bertelur sangat banyak pada satu masa?',['Ikan','Gajah','Lembu','Kuda'],'A','Ikan bertelur sangat banyak kerana banyak telurnya dimakan musuh.','🐟');
+Q(114,12,U2,'Haiwan manakah yang biasanya melahirkan seekor anak sahaja pada satu masa?',['Kucing','Arnab','Tikus','Gajah'],'D','Gajah biasanya melahirkan seekor anak sahaja.','🐘');
+Q(115,12,U2,'Ikan paus membiak dengan cara...',['Bertelur','Melahirkan anak','Bertunas','Bercambah'],'B','Walaupun hidup di laut, ikan paus melahirkan anak kerana ia mamalia.','🐋');
+Q(116,12,U2,'Haiwan manakah yang bertelur di dalam air?',['Katak','Kambing','Kucing','Arnab'],'A','Katak bertelur di dalam air.','🐸');
+Q(117,12,U2,'Mengapakah sesetengah haiwan bertelur dengan banyak?',['Kerana telur itu kecil','Supaya lebih banyak anak dapat terus hidup','Supaya sarang penuh','Kerana suka bermain'],'B','Banyak telur dimakan musuh, jadi bertelur banyak membantu spesies itu terus hidup.','🐠');
+Q(118,12,U2,'Kelawar membiak dengan cara...',['Bertelur','Bercambah','Melahirkan anak','Berspora'],'C','Kelawar ialah mamalia dan melahirkan anak.','🦇');
+Q(119,12,U2,'Haiwan manakah yang bertelur di dalam pasir di pantai?',['Monyet','Kucing','Harimau','Penyu'],'D','Penyu naik ke pantai untuk bertelur di dalam pasir.','🐢');
+Q(120,12,U2,'Mengapakah haiwan perlu membiak?',['Supaya spesiesnya tidak pupus','Supaya cepat tidur','Supaya badannya besar','Supaya boleh terbang'],'A','Haiwan membiak untuk meneruskan spesiesnya supaya tidak pupus.','🌍');
+// Level 13: Kitar Hidup Haiwan
+Q(121,13,U3,'Kitar hidup rama-rama yang betul ialah...',['Telur → ulat beluncas → pupa → rama-rama','Telur → berudu → katak → rama-rama','Ulat → telur → rama-rama → pupa','Pupa → telur → ulat → rama-rama'],'A','Rama-rama melalui empat peringkat: telur, larva (ulat beluncas), pupa dan dewasa.','🦋');
+Q(122,13,U3,'Anak katak dipanggil...',['Ulat','Berudu','Jentik-jentik','Pupa'],'B','Anak katak yang hidup di dalam air dipanggil berudu.','🐸');
+Q(123,13,U3,'Berudu bernafas menggunakan...',['Peparu','Hidung','Insang','Paruh'],'C','Berudu hidup di dalam air dan bernafas menggunakan insang.','💧');
+Q(124,13,U3,'Anak haiwan manakah yang TIDAK menyerupai induknya?',['Anak kucing','Anak kambing','Anak lembu','Berudu'],'D','Berudu tidak menyerupai katak dewasa.','🐾');
+Q(125,13,U3,'Anak haiwan manakah yang menyerupai induknya?',['Ulat beluncas','Anak kucing','Berudu','Jentik-jentik'],'B','Anak kucing kelihatan seperti ibunya, cuma lebih kecil.','🐈');
+Q(126,13,U3,'Jentik-jentik ialah peringkat larva bagi...',['Lalat','Rama-rama','Nyamuk','Katak'],'C','Jentik-jentik ialah larva nyamuk yang hidup di dalam air.','🦟');
+Q(127,13,U3,'Bagaimanakah cara mengelakkan nyamuk membiak?',['Buang air yang bertakung','Simpan air dalam tin terbuka','Biarkan tayar lama berisi air','Tutup tingkap sahaja'],'A','Nyamuk bertelur dalam air bertakung, jadi kita perlu membuang air bertakung.','🧹');
+Q(128,13,U3,'Kitar hidup ayam yang betul ialah...',['Anak ayam → telur → ayam dewasa','Telur → pupa → ayam','Telur → anak ayam → ayam dewasa','Ayam → berudu → telur'],'C','Ayam menetas daripada telur, menjadi anak ayam dan membesar menjadi ayam dewasa.','🐣');
+Q(129,13,U3,'Peringkat ketika ulat beluncas berada di dalam kepompong dipanggil...',['Telur','Larva','Dewasa','Pupa'],'D','Peringkat di dalam kepompong dipanggil pupa.','🐛');
+Q(130,13,U3,'Katak dewasa boleh hidup di...',['Air sahaja','Darat dan air','Udara','Bawah tanah sahaja'],'B','Katak dewasa boleh hidup di darat dan di dalam air.','🐸');
+// Level 14: Kepentingan Tumbuhan & Percambahan
+Q(131,14,U4,'Apakah keperluan asas untuk biji benih bercambah?',['Air, udara dan suhu yang sesuai','Cahaya bulan, gula dan garam','Plastik, batu dan pasir','Susu, roti dan jus'],'A','Biji benih memerlukan air, udara dan suhu yang sesuai untuk bercambah.','🌱');
+Q(132,14,U4,'Biji benih kacang hijau diletakkan di atas kapas kering. Apakah yang berlaku?',['Bercambah dengan cepat','Tidak bercambah','Berbunga','Menjadi buah'],'B','Tanpa air, biji benih tidak bercambah.','🫘');
+Q(133,14,U4,'Biji benih di dalam peti sejuk beku tidak bercambah kerana...',['Terlalu terang','Terlalu banyak udara','Terlalu sejuk','Terlalu kecil'],'C','Biji benih memerlukan suhu yang sesuai untuk bercambah.','🧊');
+Q(134,14,U4,'Bahagian pertama yang keluar semasa biji benih bercambah ialah...',['Bunga','Buah','Daun besar','Akar'],'D','Akar keluar dahulu semasa biji benih bercambah.','🌰');
+Q(135,14,U4,'Biji benih direndam di dalam air yang telah dididihkan dan disejukkan. Biji benih tidak bercambah kerana kurang...',['Air','Udara','Warna','Tanah'],'B','Air yang telah dididihkan kurang udara, jadi biji benih tidak dapat bercambah.','💨');
+Q(136,14,U4,'Bolehkah biji benih bercambah tanpa tanah?',['Tidak, mesti ada tanah','Boleh, jika ada air, udara dan suhu sesuai','Tidak, mesti ada pasir','Boleh, jika diberi gula'],'B','Biji benih boleh bercambah di atas kapas lembap tanpa tanah.','🧶');
+Q(137,14,U4,'Tumbuhan penting kepada manusia kerana memberi kita...',['Plastik dan kaca','Bunyi dan elektrik','Makanan dan oksigen','Asap dan debu'],'C','Tumbuhan membekalkan makanan dan oksigen kepada manusia.','🍎');
+Q(138,14,U4,'Manakah kepentingan tumbuhan kepada haiwan?',['Sebagai makanan dan tempat tinggal','Sebagai mainan','Sebagai kasut','Sebagai lampu'],'A','Haiwan makan tumbuhan dan ada yang tinggal di atas pokok.','🐒');
+Q(139,14,U4,'Kayu daripada pokok boleh digunakan untuk membuat...',['Tin minuman','Perabot','Kaca tingkap','Botol plastik'],'B','Kayu digunakan untuk membuat perabot seperti meja dan kerusi.','🪑');
+Q(140,14,U4,'Apakah yang berlaku kepada biji benih kering apabila direndam di dalam air semalaman?',['Menjadi batu','Mengecil','Berbunga','Menyerap air dan mengembang'],'D','Biji benih menyerap air lalu mengembang sebelum bercambah.','🫘');
+// Level 15: Tumbesaran Tumbuhan
+Q(141,15,U5,'Tanda bahawa tumbuhan sedang membesar ialah...',['Bertambah tinggi dan bilangan daun','Semua daun gugur','Batang mengecil','Akar hilang'],'A','Tumbuhan yang membesar bertambah tinggi dan bilangan daunnya bertambah.','📏');
+Q(142,15,U5,'Anak pokok yang diletakkan di tempat gelap akan tumbuh...',['Hijau dan subur','Kuning, lemah dan tinggi melidi','Berbuah lebat','Berbunga banyak'],'B','Tanpa cahaya, tumbuhan menjadi kuning, lemah dan tinggi melidi.','🌑');
+Q(143,15,U5,'Alat yang sesuai untuk mengukur ketinggian anak pokok ialah...',['Termometer','Penimbang','Pembaris','Jam'],'C','Pembaris digunakan untuk mengukur panjang dan tinggi.','📐');
+Q(144,15,U5,'Anak pokok manakah akan membesar dengan paling subur?',['Tidak diberi air','Diletakkan dalam balang tertutup','Diberi air di dalam almari gelap','Diberi air, udara dan cahaya matahari'],'D','Tumbuhan membesar dengan subur jika mendapat air, udara dan cahaya matahari.','🌿');
+Q(145,15,U5,'Siti mencatat bilangan daun anak pokoknya setiap minggu. Bilangan daun bertambah. Ini menunjukkan tumbuhan itu...',['Sudah mati','Sedang membesar','Sedang tidur','Akan layu'],'B','Pertambahan bilangan daun menunjukkan tumbuhan sedang membesar.','📝');
+Q(146,15,U5,'Anak pokok yang tidak disiram selama dua minggu akan...',['Layu dan mati','Membesar cepat','Berbuah','Bertukar warna biru'],'A','Tanpa air, tumbuhan akan layu dan mati.','🥀');
+Q(147,15,U5,'Selain air dan cahaya matahari, tumbuhan memerlukan ... untuk membesar.',['Gula','Susu','Udara','Muzik'],'C','Tumbuhan memerlukan air, udara dan cahaya matahari untuk membesar.','🌬️');
+Q(148,15,U5,'Mengapakah pokok di tepi tingkap tumbuh condong ke arah tingkap?',['Angin menolaknya','Pokok mahu keluar','Pasu itu senget','Tumbuhan tumbuh ke arah cahaya'],'D','Tumbuhan tumbuh ke arah cahaya kerana memerlukannya.','☀️');
+Q(149,15,U5,'Tumbuhan membebaskan ... yang kita perlukan untuk bernafas.',['Asap','Oksigen','Debu','Wap minyak'],'B','Tumbuhan membebaskan oksigen yang diperlukan oleh manusia dan haiwan.','🫁');
+Q(150,15,U5,'Kacang hijau yang baru bercambah perlu diletakkan di tempat ... supaya terus membesar.',['Gelap dan kering','Terang dan disiram air','Di dalam peti sejuk','Di dalam balang tertutup'],'B','Selepas bercambah, anak pokok memerlukan cahaya, air dan udara.','🌤️');
+// Level 16: Terang & Gelap
+Q(151,16,U6,'Objek yang membenarkan semua cahaya melaluinya dipanggil objek...',['Legap','Lutsinar','Lut cahaya','Gelap'],'B','Objek lutsinar seperti kaca jernih membenarkan semua cahaya melaluinya.','🪟');
+Q(152,16,U6,'Objek yang tidak membenarkan cahaya melaluinya dipanggil objek...',['Lutsinar','Lut cahaya','Legap','Terang'],'C','Objek legap seperti kayu menghalang cahaya.','🧱');
+Q(153,16,U6,'Kertas minyak membenarkan sebahagian cahaya melaluinya. Ia ialah objek...',['Lut cahaya','Legap','Lutsinar','Bersinar'],'A','Objek lut cahaya membenarkan sebahagian cahaya sahaja melaluinya.','📜');
+Q(154,16,U6,'Kita tidak dapat melihat di dalam bilik yang gelap gelita kerana...',['Terlalu sunyi','Terlalu sejuk','Mata tertutup sendiri','Tiada cahaya'],'D','Kita memerlukan cahaya untuk melihat.','🌚');
+Q(155,16,U6,'Manakah objek legap?',['Gelas kaca jernih','Plastik jernih','Buku','Udara'],'C','Buku menghalang cahaya, jadi ia objek legap.','📕');
+Q(156,16,U6,'Manakah objek lutsinar?',['Papan','Batu bata','Kadbod','Kaca tingkap jernih'],'D','Kaca jernih membenarkan semua cahaya melaluinya.','🔍');
+Q(157,16,U6,'Mengapakah kita tidak patut membaca di tempat yang gelap?',['Boleh merosakkan mata','Buku akan rosak','Huruf akan hilang','Buku menjadi berat'],'A','Membaca dalam gelap memenatkan dan boleh merosakkan mata.','👓');
+Q(158,16,U6,'Cahaya bergerak dalam garis...',['Bengkok','Lurus','Bulat','Berpusing'],'B','Cahaya bergerak lurus, sebab itu bayang-bayang terbentuk.','➡️');
+Q(159,16,U6,'Manakah objek yang mengeluarkan cahaya sendiri?',['Bulan','Cermin','Lampu','Sudu besi'],'C','Lampu ialah sumber cahaya kerana ia mengeluarkan cahaya sendiri.','💡');
+Q(160,16,U6,'Langsir tebal digunakan di bilik tidur supaya bilik menjadi...',['Lebih terang','Lebih gelap','Lebih panas','Lebih bising'],'B','Langsir tebal ialah objek legap yang menghalang cahaya masuk.','🛏️');
+// Level 17: Bahan Larut & Tidak Larut
+Q(161,17,U7,'Manakah bahan yang larut di dalam air?',['Pasir','Gula','Batu kerikil','Biji jagung'],'B','Gula larut di dalam air.','🍬');
+Q(162,17,U7,'Manakah bahan yang tidak larut di dalam air?',['Garam','Gula','Pasir','Serbuk kopi segera'],'C','Pasir tidak larut dan mendap di dasar bekas.','⏳');
+Q(163,17,U7,'Cara manakah dapat melarutkan gula dengan lebih cepat?',['Kacau larutan','Biarkan sahaja','Guna air sejuk berais','Guna ketulan gula yang besar'],'A','Mengacau membantu gula larut dengan lebih cepat.','🥄');
+Q(164,17,U7,'Gula lebih cepat larut di dalam air...',['Sejuk','Berais','Panas','Kotor'],'C','Bahan lebih cepat larut di dalam air panas.','☕');
+Q(165,17,U7,'Gula pasir lebih cepat larut daripada gula batu kerana...',['Gula pasir lebih manis','Saiz gula pasir lebih kecil','Gula batu lebih ringan','Gula pasir berwarna putih'],'B','Bahan bersaiz kecil lebih cepat larut.','🧂');
+Q(166,17,U7,'Apakah yang berlaku apabila garam dimasukkan ke dalam air dan dikacau?',['Garam larut dan tidak kelihatan lagi','Garam terapung','Garam menjadi batu','Air menjadi biru'],'A','Garam larut di dalam air.','🌊');
+Q(167,17,U7,'Minyak masak yang dicampur dengan air akan...',['Larut sepenuhnya','Terapung di atas air','Menjadi garam','Menjadi gula'],'B','Minyak tidak larut di dalam air dan terapung di atasnya.','🫗');
+Q(168,17,U7,'Cara manakah TIDAK membantu bahan larut dengan lebih cepat?',['Mengacau','Menggunakan air panas','Menghancurkan bahan menjadi kecil','Menggunakan air sejuk berais'],'D','Air sejuk berais melambatkan bahan larut.','❄️');
+Q(169,17,U7,'Serbuk kopi segera dikacau di dalam air panas. Serbuk itu akan...',['Tenggelam tanpa berubah','Larut','Terapung selamanya','Menjadi batu'],'B','Serbuk kopi segera larut di dalam air panas.','☕');
+Q(170,17,U7,'Campuran manakah mengandungi bahan yang tidak larut?',['Air gula','Air garam','Air pasir','Air sirap'],'C','Pasir tidak larut dan mendap di dasar bekas.','🏖️');
+// Level 18: Bumi - Air & Udara
+Q(171,18,U8,'Air mengalir dari tempat...',['Rendah ke tinggi','Tinggi ke rendah','Kiri ke kanan sahaja','Tidak pernah mengalir'],'B','Air mengalir dari tempat tinggi ke tempat rendah.','⛰️');
+Q(172,18,U8,'Udara yang bergerak dipanggil...',['Angin','Awan','Hujan','Kabus'],'A','Udara yang bergerak ialah angin.','🌬️');
+Q(173,18,U8,'Manakah bukti bahawa udara wujud di sekeliling kita?',['Batu tidak bergerak','Lantai keras','Daun pokok bergoyang','Buku tebal'],'C','Daun bergoyang kerana ditiup udara yang bergerak.','🍃');
+Q(174,18,U8,'Belon yang ditiup menjadi besar kerana diisi dengan...',['Air','Udara','Pasir','Cahaya'],'B','Belon mengembang kerana diisi udara.','🎈');
+Q(175,18,U8,'Kincir angin mainan berputar kerana ditolak oleh...',['Air','Cahaya','Bunyi','Angin'],'D','Angin yang bertiup memutarkan kincir angin.','🌀');
+Q(176,18,U8,'Manakah kegunaan air dalam kehidupan?',['Minum, mandi dan memasak','Menerbangkan layang-layang','Menyalakan lampu suluh','Membuat bayang-bayang'],'A','Kita menggunakan air untuk minum, mandi dan memasak.','🚿');
+Q(177,18,U8,'Layang-layang dapat terbang tinggi kerana...',['Diisi air','Ditiup angin','Dibuat daripada kayu','Berwarna terang'],'B','Angin menolak layang-layang ke atas.','🪁');
+Q(178,18,U8,'Air sungai akhirnya akan mengalir ke...',['Gunung','Gua','Awan','Laut'],'D','Sungai mengalir ke tempat lebih rendah dan akhirnya ke laut.','🌊');
+Q(179,18,U8,'Pakaian di ampaian cepat kering pada hari yang panas dan berangin kerana...',['Air menyejat dengan lebih cepat','Pakaian menjadi berat','Air bertambah','Pakaian menyerap cahaya bulan'],'A','Panas dan angin mempercepatkan penyejatan air.','👚');
+Q(180,18,U8,'Udara diperlukan oleh...',['Manusia sahaja','Haiwan sahaja','Semua benda hidup','Batu dan pasir'],'C','Manusia, haiwan dan tumbuhan semuanya memerlukan udara.','🌍');
+// Level 19: Peraturan Bilik Sains
+Q(181,19,U9,'Apakah yang perlu dilakukan sebelum masuk ke bilik sains?',['Menunggu kebenaran guru','Berlari masuk','Membawa makanan','Bermain kejar-kejar'],'A','Masuk ke bilik sains hanya dengan kebenaran guru.','🚪');
+Q(182,19,U9,'Bolehkah kita makan dan minum di dalam bilik sains?',['Boleh','Tidak boleh','Boleh jika lapar','Boleh jika guru tiada'],'B','Makan dan minum dilarang kerana bahan di bilik sains mungkin berbahaya.','🚫');
+Q(183,19,U9,'Jika alat kaca pecah di bilik sains, apakah yang perlu kamu lakukan?',['Kutip dengan tangan','Sorokkan','Beritahu guru dengan segera','Tendang ke tepi'],'C','Beritahu guru supaya kaca pecah dibersihkan dengan selamat.','⚠️');
+Q(184,19,U9,'Bagaimanakah cara yang betul untuk menghidu bahan di bilik sains?',['Menghidu terus dari botol','Mengipas wap perlahan-lahan ke arah hidung','Merasa dengan lidah','Menuang ke tangan'],'B','Kipas wap perlahan-lahan ke arah hidung, jangan hidu terus dari botol.','👃');
+Q(185,19,U9,'Selepas menjalankan aktiviti, kita perlu...',['Meninggalkan alat bersepah','Membawa pulang bahan kimia','Membuang bahan ke dalam sinki sesuka hati','Mencuci tangan dan mengemas alat'],'D','Cuci tangan dan kemas alat selepas aktiviti.','🧼');
+Q(186,19,U9,'Kita tidak boleh merasa bahan di dalam bilik sains kerana...',['Bahan itu mahal','Bahan tidak sedap','Bahan mungkin beracun','Guru akan marah sahaja'],'C','Bahan di bilik sains mungkin beracun dan merbahaya.','🧪');
+Q(187,19,U9,'Apakah yang perlu dilakukan jika bahan kimia terkena kulit?',['Biarkan sahaja','Basuh dengan air yang banyak dan beritahu guru','Lap dengan baju','Tutup dengan plaster'],'B','Basuh dengan air yang banyak dan beritahu guru dengan segera.','🚰');
+Q(188,19,U9,'Rambut panjang perlu diikat semasa di bilik sains supaya...',['Kelihatan cantik','Tidak terkena api atau bahan kimia','Mudah berlari','Boleh tidur'],'B','Rambut yang diikat tidak terkena api atau bahan kimia.','🔥');
+Q(189,19,U9,'Simbol tengkorak pada botol bahan kimia bermaksud bahan itu...',['Wangi','Beracun','Boleh dimakan','Mainan'],'B','Simbol tengkorak bermaksud bahan itu beracun.','⚗️');
+Q(190,19,U9,'Alat manakah sesuai untuk melihat serangga kecil dengan lebih jelas?',['Pembaris','Termometer','Kanta pembesar','Penimbang'],'C','Kanta pembesar membesarkan objek kecil.','🔍');
+// Level 20: Ujian Akhir Tahun 2 (dicampur dengan Level 11-19)
+Q(191,20,U1,'Ali tinggi seperti ayahnya. Ini ialah contoh...',['Pewarisan ciri','Kitar hidup','Percambahan','Pelarutan'],'A','Ciri yang diturunkan daripada ibu bapa kepada anak dipanggil pewarisan.','🧬');
+Q(192,20,U2,'Haiwan manakah yang melahirkan anak dan menyusukan anaknya?',['Ayam','Ikan','Lembu','Katak'],'C','Lembu ialah mamalia yang melahirkan dan menyusukan anaknya.','🐄');
+Q(193,20,U3,'Peringkat manakah TIDAK ada dalam kitar hidup katak?',['Telur','Berudu','Pupa','Katak dewasa'],'C','Katak melalui peringkat telur, berudu dan katak dewasa. Tiada peringkat pupa.','🐸');
+Q(194,20,U4,'Ahmad mahu biji benihnya cepat bercambah. Di manakah dia patut meletakkannya?',['Di atas kapas lembap pada suhu bilik','Di dalam peti sejuk beku','Di dalam bekas kering','Di dalam minyak masak'],'A','Kapas lembap pada suhu bilik memberi air, udara dan suhu yang sesuai.','🌱');
+Q(195,20,U5,'Pokok bunga yang diletakkan di bawah meja yang gelap selama dua minggu akan...',['Tumbuh subur','Menjadi pucat dan lemah','Berbunga lebat','Menjadi lebih hijau'],'B','Tanpa cahaya, tumbuhan menjadi pucat dan lemah.','🪴');
+Q(196,20,U6,'Kaca kabur pada pintu bilik air ialah objek...',['Lutsinar','Lut cahaya','Legap','Bercahaya'],'B','Kaca kabur membenarkan sebahagian cahaya melaluinya, jadi ia lut cahaya.','🚿');
+Q(197,20,U7,'Cara paling cepat melarutkan seketul gula batu ialah...',['Hancurkan, masukkan ke dalam air panas dan kacau','Masukkan ke dalam air sejuk tanpa kacau','Letak di atas meja','Masukkan ke dalam minyak'],'A','Saiz kecil, air panas dan mengacau mempercepatkan pelarutan.','🍵');
+Q(198,20,U8,'Ke manakah air hujan di atas bukit akan mengalir?',['Ke puncak bukit','Ke kawasan yang lebih rendah','Ke awan','Tidak bergerak'],'B','Air mengalir dari tempat tinggi ke tempat rendah.','⛰️');
+Q(199,20,U9,'Semasa memanaskan cecair dalam tabung uji, mulut tabung uji perlu dihalakan...',['Ke muka sendiri','Ke arah kawan','Jauh daripada semua orang','Ke arah guru'],'C','Halakan mulut tabung uji jauh daripada orang supaya cecair panas tidak terpercik.','🧪');
+Q(200,20,U2,'Haiwan manakah bertelur sedikit dan menjaga telurnya?',['Ikan','Katak','Burung merpati','Nyamuk'],'C','Burung merpati biasanya bertelur dua biji dan mengeramnya.','🕊️');
+
+/* ================= FASA 2: TAHAP SUKAR (TAHUN 3) ================= */
+const V1='Gigi Manusia',V2='Tabiat Makan Haiwan',V3='Pembiakan Tumbuhan',V4='Asid & Alkali',V5='Kemahiran Mengukur',V6='Sistem Suria',V7='Bumi, Bulan & Matahari',V8='Kehidupan Lestari',V9='Magnet';
+// Level 21: Gigi Manusia
+Q(201,21,V1,'Berapakah bilangan gigi susu kanak-kanak?',['10','20','32','40'],'B','Kanak-kanak mempunyai 20 batang gigi susu.','🦷');
+Q(202,21,V1,'Berapakah bilangan gigi kekal orang dewasa?',['20','24','32','42'],'C','Orang dewasa mempunyai 32 batang gigi kekal.','😁');
+Q(203,21,V1,'Gigi yang digunakan untuk memotong makanan ialah gigi...',['Kacip','Geraham','Taring','Palsu'],'A','Gigi kacip yang nipis dan tajam digunakan untuk memotong makanan.','🍎');
+Q(204,21,V1,'Gigi yang digunakan untuk mengoyak makanan ialah gigi...',['Kacip','Taring','Geraham','Susu'],'B','Gigi taring yang tajam digunakan untuk mengoyak makanan.','🍗');
+Q(205,21,V1,'Gigi yang digunakan untuk mengunyah dan menghancurkan makanan ialah gigi...',['Taring','Kacip','Geraham','Lidah'],'C','Gigi geraham yang lebar digunakan untuk mengunyah makanan.','🥜');
+Q(206,21,V1,'Lapisan paling luar dan paling keras pada gigi ialah...',['Gusi','Akar','Saraf','Enamel'],'D','Enamel ialah lapisan gigi yang paling luar dan paling keras.','✨');
+Q(207,21,V1,'Bahagian gigi yang mengandungi saraf dan salur darah ialah...',['Enamel','Dentin','Pulpa','Mahkota'],'C','Rongga pulpa mengandungi saraf dan salur darah.','🩸');
+Q(208,21,V1,'Bilakah masa terbaik untuk memberus gigi?',['Selepas makan dan sebelum tidur','Seminggu sekali','Hanya pada hari raya','Apabila gigi sakit sahaja'],'A','Berus gigi selepas makan dan sebelum tidur untuk mengelakkan gigi rosak.','🪥');
+Q(209,21,V1,'Makanan manakah boleh merosakkan gigi jika dimakan terlalu banyak?',['Sayur-sayuran','Gula-gula','Susu','Air kosong'],'B','Makanan manis yang berlebihan boleh menyebabkan gigi rosak.','🍭');
+Q(210,21,V1,'Gigi susu akan tanggal dan diganti dengan gigi...',['Palsu','Emas','Kekal','Taring sahaja'],'C','Gigi susu diganti dengan gigi kekal semasa kita membesar.','🦷');
+// Level 22: Tabiat Makan Haiwan
+Q(211,22,V2,'Harimau mempunyai gigi taring yang panjang dan tajam untuk...',['Mengoyak daging','Mengunyah rumput','Menghisap madu','Memotong buluh'],'A','Karnivor seperti harimau menggunakan taring tajam untuk mengoyak daging.','🐯');
+Q(212,22,V2,'Lembu mempunyai gigi geraham yang lebar dan rata untuk...',['Mengoyak daging','Mengisar tumbuhan','Mematuk biji','Menghisap darah'],'B','Herbivor seperti lembu mengisar rumput dengan gigi geraham yang lebar.','🐄');
+Q(213,22,V2,'Rama-rama menghisap ... daripada bunga.',['Daun','Akar','Nektar','Batang'],'C','Rama-rama menghisap nektar bunga menggunakan belalainya yang panjang.','🦋');
+Q(214,22,V2,'Nyamuk betina mendapatkan makanan dengan cara menghisap...',['Darah','Daun','Biji','Rumput'],'A','Nyamuk betina menghisap darah.','🦟');
+Q(215,22,V2,'Burung helang menggunakan ... untuk mencengkam mangsanya.',['Sirip','Kuku yang tajam','Belalai','Sesungut'],'B','Helang mempunyai kuku yang tajam dan kuat untuk mencengkam mangsa.','🦅');
+Q(216,22,V2,'Itik menggunakan paruh yang lebar dan leper untuk...',['Menapis makanan di dalam air','Mengoyak daging','Menghisap nektar','Memanjat pokok'],'A','Paruh itik yang leper membantunya menapis makanan di dalam air.','🦆');
+Q(217,22,V2,'Kumpulan manakah semuanya herbivor?',['Harimau, singa, buaya','Ayam, beruang, tikus','Lembu, kambing, arnab','Helang, ular, harimau'],'C','Lembu, kambing dan arnab makan tumbuhan sahaja.','🐐');
+Q(218,22,V2,'Kumpulan manakah semuanya omnivor?',['Lembu, kuda, zirafah','Ayam, beruang, monyet','Harimau, helang, singa','Arnab, kambing, rusa'],'B','Ayam, beruang dan monyet makan tumbuhan dan haiwan.','🐒');
+Q(219,22,V2,'Gajah menggunakan ... untuk membawa makanan ke mulutnya.',['Belalai','Gading','Telinga','Ekor'],'A','Gajah menggunakan belalai untuk mengambil makanan dan minuman.','🐘');
+Q(220,22,V2,'Mengapakah haiwan karnivor perlu memburu?',['Untuk bermain','Untuk mencari air','Untuk tidur','Untuk mendapatkan daging sebagai makanan'],'D','Karnivor makan daging, jadi ia perlu memburu haiwan lain.','🦁');
+// Level 23: Pembiakan Tumbuhan
+Q(221,23,V3,'Pokok ubi kayu boleh ditanam menggunakan...',['Keratan batang','Spora','Daun','Bunga'],'A','Ubi kayu membiak melalui keratan batang.','🌿');
+Q(222,23,V3,'Pokok setawar (cocor itik) membiak melalui...',['Spora','Daun','Akar udara','Ubi'],'B','Anak pokok tumbuh dari tepi daun pokok setawar.','🍃');
+Q(223,23,V3,'Cendawan dan paku pakis membiak melalui...',['Biji benih','Keratan batang','Spora','Ubi'],'C','Cendawan dan paku pakis menghasilkan spora untuk membiak.','🍄');
+Q(224,23,V3,'Ubi kentang membiak melalui...',['Spora','Daun','Ubi','Bunga'],'C','Tunas pada ubi kentang boleh tumbuh menjadi pokok baharu.','🥔');
+Q(225,23,V3,'Pokok pisang membiak melalui...',['Spora','Daun','Keratan bunga','Anak pokok (sulur akar)'],'D','Anak pokok pisang tumbuh di sekeliling pokok induk.','🍌');
+Q(226,23,V3,'Pokok rambutan dan mangga biasanya membiak melalui...',['Biji benih','Spora','Daun','Ubi'],'A','Rambutan dan mangga membiak melalui biji benih.','🥭');
+Q(227,23,V3,'Pokok keladi membiak melalui...',['Spora','Ubi','Daun','Bunga'],'B','Keladi membiak melalui ubinya.','🌱');
+Q(228,23,V3,'Pokok bunga raya biasanya ditanam menggunakan...',['Spora','Keratan batang','Daun','Ubi'],'B','Keratan batang bunga raya boleh tumbuh menjadi pokok baharu.','🌺');
+Q(229,23,V3,'Mengapakah tumbuhan perlu membiak?',['Supaya spesiesnya tidak pupus','Supaya cepat layu','Supaya daunnya gugur','Supaya tidak berbuah'],'A','Tumbuhan membiak untuk meneruskan spesiesnya.','🌳');
+Q(230,23,V3,'Pokok strawberi membiak melalui...',['Spora','Ubi','Sulur','Daun'],'C','Pokok strawberi mengeluarkan sulur yang menjadi pokok baharu.','🍓');
+// Level 24: Asid & Alkali
+Q(231,24,V4,'Rasa bahan berasid ialah...',['Masam','Manis','Pahit','Tawar'],'A','Bahan berasid seperti jus limau terasa masam.','🍋');
+Q(232,24,V4,'Manakah bahan yang berasid?',['Air sabun','Jus limau','Ubat gigi','Air kapur'],'B','Jus limau ialah bahan berasid.','🍊');
+Q(233,24,V4,'Bahan alkali biasanya terasa...',['Masam','Pahit dan licin','Manis','Masin'],'B','Bahan alkali seperti sabun terasa pahit dan licin.','🧼');
+Q(234,24,V4,'Kertas litmus biru bertukar menjadi merah apabila dicelup ke dalam bahan...',['Berasid','Beralkali','Neutral','Panas'],'A','Asid menukarkan kertas litmus biru kepada merah.','📄');
+Q(235,24,V4,'Kertas litmus merah bertukar menjadi biru apabila dicelup ke dalam bahan...',['Berasid','Neutral','Beralkali','Sejuk'],'C','Alkali menukarkan kertas litmus merah kepada biru.','🧪');
+Q(236,24,V4,'Air suling ialah bahan...',['Berasid','Beralkali','Neutral','Masam'],'C','Air suling neutral, ia tidak mengubah warna kertas litmus.','💧');
+Q(237,24,V4,'Manakah bahan yang beralkali?',['Cuka','Air sabun','Jus oren','Air asam jawa'],'B','Air sabun ialah bahan beralkali.','🫧');
+Q(238,24,V4,'Cuka ialah bahan...',['Beralkali','Neutral','Pepejal','Berasid'],'D','Cuka terasa masam kerana ia berasid.','🫙');
+Q(239,24,V4,'Apakah cara yang selamat untuk menguji sama ada sesuatu bahan itu asid atau alkali?',['Menggunakan kertas litmus','Merasa dengan lidah','Menghidu dari dekat','Menyentuh dengan jari'],'A','Kertas litmus digunakan untuk menguji asid dan alkali dengan selamat.','🔬');
+Q(240,24,V4,'Kertas litmus biru dan merah tidak berubah warna dalam air suling. Ini menunjukkan air suling...',['Berasid','Neutral','Beralkali','Beracun'],'B','Bahan neutral tidak mengubah warna kertas litmus.','🤍');
+// Level 25: Kemahiran Mengukur
+Q(241,25,V5,'Alat untuk mengukur panjang meja ialah...',['Termometer','Silinder penyukat','Pita pengukur','Jam randik'],'C','Pita pengukur digunakan untuk mengukur panjang.','📏');
+Q(242,25,V5,'Unit piawai untuk panjang ialah...',['Kilogram','Meter','Liter','Saat'],'B','Panjang diukur dalam meter (m) atau sentimeter (cm).','📐');
+Q(243,25,V5,'Alat untuk mengukur jisim ialah...',['Pembaris','Termometer','Jam','Penimbang'],'D','Penimbang digunakan untuk mengukur jisim.','⚖️');
+Q(244,25,V5,'Unit piawai untuk jisim ialah...',['Meter','Mililiter','Kilogram','Darjah Celsius'],'C','Jisim diukur dalam kilogram (kg) atau gram (g).','🍉');
+Q(245,25,V5,'Isi padu air diukur menggunakan...',['Pembaris','Silinder penyukat','Penimbang','Termometer'],'B','Silinder penyukat digunakan untuk mengukur isi padu cecair.','🧪');
+Q(246,25,V5,'Unit untuk isi padu cecair ialah...',['Gram','Sentimeter','Mililiter','Saat'],'C','Isi padu cecair diukur dalam mililiter (ml) atau liter (l).','🥛');
+Q(247,25,V5,'Suhu badan diukur menggunakan...',['Termometer','Jam randik','Pembaris','Penimbang'],'A','Termometer digunakan untuk mengukur suhu.','🌡️');
+Q(248,25,V5,'Masa larian 50 meter diukur menggunakan...',['Termometer','Silinder penyukat','Jam randik','Pita pengukur'],'C','Jam randik digunakan untuk mengukur masa.','⏱️');
+Q(249,25,V5,'Semasa membaca silinder penyukat, kedudukan mata perlu...',['Sejajar dengan paras air','Di atas silinder','Di bawah silinder','Jauh di tepi'],'A','Mata perlu sejajar dengan paras air supaya bacaan tepat.','👁️');
+Q(250,25,V5,'Mengapakah kita menggunakan unit piawai semasa mengukur?',['Supaya ukuran berbeza-beza','Supaya ukuran tepat dan sama untuk semua orang','Supaya mudah lupa','Supaya tidak perlu alat'],'B','Unit piawai memberi ukuran yang tepat dan sama bagi semua orang.','✅');
+// Level 26: Sistem Suria
+Q(251,26,V6,'Pusat Sistem Suria ialah...',['Bumi','Bulan','Matahari','Marikh'],'C','Semua planet beredar mengelilingi Matahari.','☀️');
+Q(252,26,V6,'Berapakah bilangan planet dalam Sistem Suria?',['7','8','9','10'],'B','Terdapat 8 buah planet dalam Sistem Suria.','🪐');
+Q(253,26,V6,'Planet yang paling hampir dengan Matahari ialah...',['Utarid','Bumi','Musytari','Neptun'],'A','Utarid ialah planet yang paling hampir dengan Matahari.','🔥');
+Q(254,26,V6,'Planet yang paling besar ialah...',['Bumi','Marikh','Musytari','Zuhrah'],'C','Musytari ialah planet yang paling besar dalam Sistem Suria.','🟠');
+Q(255,26,V6,'Bumi ialah planet yang ke berapa dari Matahari?',['Pertama','Kedua','Ketiga','Keempat'],'C','Bumi ialah planet ketiga dari Matahari.','🌍');
+Q(256,26,V6,'Planet yang dikenali sebagai Planet Merah ialah...',['Marikh','Zuhal','Uranus','Utarid'],'A','Marikh kelihatan kemerahan, jadi ia dipanggil Planet Merah.','🔴');
+Q(257,26,V6,'Planet yang mempunyai gelang yang besar dan jelas ialah...',['Bumi','Zuhal','Marikh','Utarid'],'B','Zuhal terkenal dengan gelangnya yang besar dan cantik.','🪐');
+Q(258,26,V6,'Planet yang paling jauh dari Matahari ialah...',['Uranus','Musytari','Bumi','Neptun'],'D','Neptun ialah planet yang paling jauh dari Matahari.','🔵');
+Q(259,26,V6,'Matahari ialah sebuah...',['Planet','Bintang','Bulan','Komet'],'B','Matahari ialah bintang yang mengeluarkan cahaya dan haba.','⭐');
+Q(260,26,V6,'Planet manakah yang mempunyai hidupan?',['Marikh','Bumi','Zuhrah','Musytari'],'B','Bumi ialah satu-satunya planet yang diketahui mempunyai hidupan.','🌱');
+// Level 27: Bumi, Bulan & Matahari
+Q(261,27,V7,'Bumi berputar pada paksinya menyebabkan berlakunya...',['Siang dan malam','Hujan','Gempa bumi','Pelangi'],'A','Putaran Bumi pada paksinya menyebabkan siang dan malam.','🌗');
+Q(262,27,V7,'Bulan ialah ... semula jadi Bumi.',['Planet','Bintang','Satelit','Komet'],'C','Bulan ialah satelit semula jadi yang mengelilingi Bumi.','🌕');
+Q(263,27,V7,'Matahari terbit di sebelah...',['Barat','Timur','Utara','Selatan'],'B','Matahari terbit di sebelah timur.','🌅');
+Q(264,27,V7,'Matahari terbenam di sebelah...',['Timur','Utara','Barat','Selatan'],'C','Matahari terbenam di sebelah barat.','🌇');
+Q(265,27,V7,'Bumi mengambil masa kira-kira ... untuk berputar sekali pada paksinya.',['24 jam','7 hari','30 hari','365 hari'],'A','Bumi berputar sekali pada paksinya dalam masa kira-kira 24 jam.','🕛');
+Q(266,27,V7,'Bumi beredar mengelilingi Matahari dalam masa kira-kira...',['1 hari','1 minggu','1 bulan','365 hari'],'D','Bumi mengambil masa kira-kira 365 hari (setahun) untuk mengelilingi Matahari.','📅');
+Q(267,27,V7,'Bentuk Bumi ialah...',['Leper','Hampir bulat seperti bola','Segi empat','Segi tiga'],'B','Bumi berbentuk hampir bulat seperti bola (sfera).','🌏');
+Q(268,27,V7,'Bahagian Bumi yang menghadap Matahari mengalami...',['Siang','Malam','Musim salji','Gerhana'],'A','Bahagian Bumi yang menghadap Matahari mengalami siang.','☀️');
+Q(269,27,V7,'Permukaan Bulan dipenuhi dengan...',['Kawah','Hutan hujan','Lautan air masin','Sungai'],'A','Permukaan Bulan berbatu dan dipenuhi kawah.','🌑');
+Q(270,27,V7,'Antara berikut, manakah yang paling besar?',['Bulan','Bumi','Matahari','Marikh'],'C','Matahari jauh lebih besar daripada Bumi dan Bulan.','🔆');
+// Level 28: Kehidupan Lestari
+Q(271,28,V8,'3R bermaksud...',['Kurangkan, Guna Semula, Kitar Semula','Rehat, Riang, Ria','Baca, Tulis, Kira','Lari, Lompat, Renang'],'A','3R ialah Reduce (Kurangkan), Reuse (Guna Semula) dan Recycle (Kitar Semula).','♻️');
+Q(272,28,V8,'Tong kitar semula berwarna biru adalah untuk...',['Plastik','Kertas','Kaca','Sisa makanan'],'B','Tong biru untuk kertas.','📦');
+Q(273,28,V8,'Tong kitar semula berwarna oren adalah untuk...',['Kertas','Kaca','Plastik dan tin aluminium','Daun kering'],'C','Tong oren untuk plastik dan tin aluminium.','🧴');
+Q(274,28,V8,'Tong kitar semula berwarna coklat adalah untuk...',['Kertas','Kaca','Plastik','Baju'],'B','Tong coklat untuk kaca.','🍾');
+Q(275,28,V8,'Manakah contoh guna semula?',['Menggunakan botol kosong sebagai pasu bunga','Membakar sampah','Membuang beg plastik ke sungai','Membeli beg plastik baharu setiap hari'],'A','Botol kosong yang dijadikan pasu bunga ialah contoh guna semula.','🪴');
+Q(276,28,V8,'Cara menjimatkan tenaga elektrik ialah...',['Biarkan lampu menyala','Buka pintu peti sejuk lama-lama','Tutup suis apabila tidak digunakan','Pasang kipas di bilik kosong'],'C','Tutup suis apabila tidak digunakan untuk menjimatkan elektrik.','💡');
+Q(277,28,V8,'Membawa beg sendiri ke kedai membantu...',['Menambah sampah','Mencemarkan sungai','Membazir wang','Mengurangkan penggunaan beg plastik'],'D','Beg sendiri mengurangkan penggunaan beg plastik.','🛍️');
+Q(278,28,V8,'Membuang sampah ke dalam sungai akan menyebabkan...',['Air menjadi bersih','Pencemaran air','Ikan bertambah sihat','Sungai menjadi wangi'],'B','Sampah mencemarkan sungai dan membahayakan hidupan air.','🐟');
+Q(279,28,V8,'Sisa makanan dan daun kering boleh dijadikan...',['Baja kompos','Plastik','Kaca','Tin'],'A','Sisa makanan dan daun kering boleh diproses menjadi baja kompos.','🍂');
+Q(280,28,V8,'Mengapakah kita perlu menjaga alam sekitar?',['Supaya sampah bertambah','Supaya hutan hilang','Supaya Bumi kekal bersih untuk semua hidupan','Supaya udara kotor'],'C','Alam sekitar yang bersih penting untuk semua hidupan.','🌳');
+// Level 29: Magnet
+Q(281,29,V9,'Magnet menarik objek yang diperbuat daripada...',['Kayu','Besi','Plastik','Kertas'],'B','Magnet menarik bahan magnet seperti besi.','🧲');
+Q(282,29,V9,'Manakah objek yang ditarik oleh magnet?',['Pemadam','Klip kertas besi','Pensel kayu','Gelas kaca'],'B','Klip kertas besi ditarik oleh magnet.','📎');
+Q(283,29,V9,'Setiap magnet mempunyai dua kutub, iaitu...',['Kutub utara dan kutub selatan','Kutub timur dan kutub barat','Kutub atas dan kutub bawah','Kutub panas dan kutub sejuk'],'A','Setiap magnet mempunyai kutub utara dan kutub selatan.','🧭');
+Q(284,29,V9,'Dua kutub magnet yang sama akan...',['Menarik','Menolak','Melekat','Hilang'],'B','Kutub yang sama saling menolak.','↔️');
+Q(285,29,V9,'Kutub utara dan kutub selatan magnet akan...',['Menolak','Tidak berbuat apa-apa','Menarik','Pecah'],'C','Kutub yang berlainan saling menarik.','🤝');
+Q(286,29,V9,'Daya tarikan magnet paling kuat di bahagian...',['Tengah','Kutub','Tepi tengah','Semua sama'],'B','Daya tarikan magnet paling kuat di kedua-dua kutubnya.','💪');
+Q(287,29,V9,'Kompas menggunakan magnet untuk...',['Mengukur suhu','Menimbang','Menyalakan lampu','Menunjukkan arah'],'D','Jarum kompas ialah magnet yang menunjukkan arah utara dan selatan.','🧭');
+Q(288,29,V9,'Manakah kegunaan magnet dalam kehidupan harian?',['Pensel','Penutup pintu peti sejuk','Baju','Pinggan kaca'],'B','Getah pintu peti sejuk mengandungi magnet supaya pintu tertutup rapat.','🧊');
+Q(289,29,V9,'Bolehkah magnet menarik klip kertas besi melalui sehelai kertas nipis?',['Boleh','Tidak boleh','Hanya di dalam air','Hanya pada waktu malam'],'A','Daya magnet boleh melalui bahan nipis seperti kertas.','📄');
+Q(290,29,V9,'Magnet yang berbentuk seperti tapak kaki kuda dipanggil magnet...',['Bar','Cincin','Ladam','Butang'],'C','Magnet ladam berbentuk seperti ladam kuda.','🐴');
+// Level 30: Ujian Akhir Tahun 3 (dicampur dengan Level 21-29)
+Q(291,30,V1,'Gigi taring terletak di antara gigi...',['Kacip dan geraham','Geraham dan geraham','Kacip dan kacip','Susu dan palsu'],'A','Gigi taring berada di antara gigi kacip dan gigi geraham.','🦷');
+Q(292,30,V2,'Burung belatuk menggunakan paruhnya yang kuat dan tajam untuk...',['Menapis air','Menghisap nektar','Mematuk batang pokok untuk mencari serangga','Mengunyah rumput'],'C','Belatuk mematuk batang pokok untuk mencari serangga.','🐦');
+Q(293,30,V3,'Tumbuhan manakah membiak melalui spora?',['Mangga','Cendawan','Ubi kayu','Bunga raya'],'B','Cendawan membiak melalui spora.','🍄');
+Q(294,30,V4,'Air sabun menukarkan kertas litmus merah menjadi biru. Air sabun ialah bahan...',['Berasid','Beralkali','Neutral','Masam'],'B','Bahan yang menukarkan litmus merah kepada biru ialah alkali.','🧼');
+Q(295,30,V5,'Sebatang pensel panjangnya 15...',['Kilogram','Sentimeter','Mililiter','Darjah Celsius'],'B','Panjang pensel diukur dalam sentimeter (cm).','✏️');
+Q(296,30,V6,'Planet yang paling panas dalam Sistem Suria ialah...',['Utarid','Zuhrah','Bumi','Marikh'],'B','Zuhrah paling panas kerana atmosferanya yang tebal memerangkap haba.','🌋');
+Q(297,30,V7,'Semasa siang di Malaysia, negara di sebelah Bumi yang bertentangan sedang mengalami...',['Siang juga','Malam','Musim salji','Gerhana'],'B','Bahagian Bumi yang membelakangi Matahari mengalami malam.','🌍');
+Q(298,30,V8,'Surat khabar lama boleh dikitar semula menjadi...',['Besi','Kaca','Minyak','Kertas baharu'],'D','Kertas lama boleh diproses menjadi kertas baharu.','📰');
+Q(299,30,V9,'Magnet tidak menarik tin aluminium kerana...',['Aluminium bukan bahan magnet','Tin itu terlalu berat','Magnet itu terlalu kecil','Tin itu berwarna'],'A','Aluminium bukan bahan magnet, jadi ia tidak ditarik oleh magnet.','🥫');
+Q(300,30,V6,'Bintang yang paling hampir dengan Bumi ialah...',['Bulan','Matahari','Marikh','Bintang Utara'],'B','Matahari ialah bintang yang paling hampir dengan Bumi.','🌞');
 
 /* ---------- DATA LEVEL ---------- */
 const LV = [
@@ -404,20 +630,52 @@ const LV = [
   {t:'Sifat Bahan',e:'🪨',c:'#18FFFF'},
   {t:'Cahaya & Bayang-bayang',e:'🔦',c:'#FFAB00'},
   {t:'Air & Cuaca',e:'🌧️',c:'#40C4FF'},
-  {t:'Ujian Akhir Tahun 1',e:'🏆',c:'#FF4081'}
-  // FASA 2 AKAN DISAMBUNG DI SINI (Level 11-30)
+  {t:'Ujian Akhir Tahun 1',e:'🏆',c:'#FF4081'},
+  // ---- FASA 2: Tahap Sederhana (Tahun 2) ----
+  {t:'Manusia Membiak & Membesar',e:'👶',c:'#FF80AB'},
+  {t:'Haiwan Membiak',e:'🥚',c:'#FFD740'},
+  {t:'Kitar Hidup Haiwan',e:'🦋',c:'#B388FF'},
+  {t:'Kepentingan Tumbuhan & Percambahan',e:'🌱',c:'#69F0AE'},
+  {t:'Tumbesaran Tumbuhan',e:'🌿',c:'#00E676'},
+  {t:'Terang & Gelap',e:'💡',c:'#FFAB00'},
+  {t:'Bahan Larut & Tidak Larut',e:'🥄',c:'#40C4FF'},
+  {t:'Bumi: Air & Udara',e:'🌬️',c:'#18FFFF'},
+  {t:'Peraturan Bilik Sains',e:'🧪',c:'#EA80FC'},
+  {t:'Ujian Akhir Tahun 2',e:'🏆',c:'#FF6D00'},
+  // ---- FASA 2: Tahap Sukar (Tahun 3) ----
+  {t:'Gigi Manusia',e:'🦷',c:'#E0F7FA'},
+  {t:'Tabiat Makan Haiwan',e:'🐯',c:'#FFAB40'},
+  {t:'Pembiakan Tumbuhan',e:'🍄',c:'#69F0AE'},
+  {t:'Asid & Alkali',e:'🍋',c:'#EEFF41'},
+  {t:'Kemahiran Mengukur',e:'📏',c:'#40C4FF'},
+  {t:'Sistem Suria',e:'🪐',c:'#7C4DFF'},
+  {t:'Bumi, Bulan & Matahari',e:'🌗',c:'#448AFF'},
+  {t:'Kehidupan Lestari',e:'♻️',c:'#00E676'},
+  {t:'Magnet',e:'🧲',c:'#FF5252'},
+  {t:'Ujian Akhir Tahun 3',e:'👑',c:'#FFD600'}
 ];
 const MAXLV = LV.length;
-const target = n => 400 + n * 25;
+const BIG = {sq3:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]], L5:[[0,0],[1,0],[2,0],[2,1],[2,2]], R23:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]], R32:[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]], Z:[[0,0],[0,1],[1,1],[1,2]]};
+const TIERS = [
+  {nm:'TAHAP MUDAH',th:1,a:1,b:10,N:6,qn:5,col:'#00E676',ic:'🟢',base:400,step:25,extra:[]},
+  {nm:'TAHAP SEDERHANA',th:2,a:11,b:20,N:7,qn:6,col:'#FFAB00',ic:'🟠',base:650,step:20,extra:[BIG.R23,BIG.R32,BIG.L5,BIG.Z]},
+  {nm:'TAHAP SUKAR',th:3,a:21,b:30,N:8,qn:7,col:'#FF1744',ic:'🔴',base:800,step:20,extra:[BIG.R23,BIG.R32,BIG.L5,BIG.Z]}
+];
+const tierOf = n => TIERS.find(t => n >= t.a && n <= t.b) || TIERS[0];
+const target = n => { const t = tierOf(n); return t.base + (n - t.a + 1) * t.step; };
 
 const AVATARS = [
   {id:'a1',e:'👩‍🔬',n:'Dr. Aina'},{id:'a2',e:'👨‍🔬',n:'Dr. Adam'},{id:'a3',e:'👩‍🚀',n:'Kapten Sara'},
   {id:'a4',e:'👨‍🚀',n:'Kapten Hakim'},{id:'a5',e:'🤖',n:'Robo Sains'},{id:'a6',e:'👽',n:'Zizi Alien'},
-  {id:'r10',e:'🦉',n:'Prof. Burung Hantu',req:10}
+  {id:'r10',e:'🦉',n:'Prof. Burung Hantu',req:10},
+  {id:'r20',e:'🐬',n:'Kapten Dolfin',req:20},
+  {id:'r30',e:'🦖',n:'Dino Saintis',req:30}
 ];
 const THEMES = {
   neon:{n:'Neon Makmal',c:['#00E5FF','#FF2E93','#FFD600','#00E676','#FF6D00','#7C4DFF']},
-  galaksi:{n:'Galaksi Emas',c:['#FFC94D','#B388FF','#64FFDA','#FF80AB','#82B1FF','#FFAB40'],req:10}
+  galaksi:{n:'Galaksi Emas',c:['#FFC94D','#B388FF','#64FFDA','#FF80AB','#82B1FF','#FFAB40'],req:10},
+  aurora:{n:'Aurora Kutub',c:['#64FFDA','#40C4FF','#B388FF','#EA80FC','#69F0AE','#18FFFF'],req:20},
+  kristal:{n:'Pelangi Kristal',c:['#FF5252','#FFD740','#69F0AE','#448AFF','#E040FB','#FFAB40'],req:30}
 };
 const BADGES = [
   {id:'first',e:'🚀',n:'Langkah Pertama',d:'Tamatkan Level 1'},
@@ -425,7 +683,10 @@ const BADGES = [
   {id:'star3',e:'🌟',n:'Bintang Sempurna',d:'Dapat 3 bintang dalam satu level'},
   {id:'combo',e:'🔥',n:'Raja Combo',d:'Pecahkan baris berturut-turut (combo)'},
   {id:'correct25',e:'🧠',n:'Otak Sains',d:'Jawab 25 soalan dengan betul'},
-  {id:'tahun1',e:'🏅',n:'Saintis Tahun 1',d:'Tamatkan Level 10'}
+  {id:'tahun1',e:'🏅',n:'Saintis Tahun 1',d:'Tamatkan Level 10'},
+  {id:'tahun2',e:'🎖️',n:'Saintis Tahun 2',d:'Tamatkan Level 20'},
+  {id:'tahun3',e:'👑',n:'Saintis Tahun 3',d:'Tamatkan Level 30'},
+  {id:'stars60',e:'💫',n:'Pengumpul Bintang',d:'Kumpul 60 bintang'}
 ];
 const SHAPES = [
   [[0,0]],
@@ -590,33 +851,36 @@ RENDER['s-home'] = () => {
   <div class="glass journey">
     <div class="jt"><span>🧑‍🚀 Perjalanan Saintis Muda</span><span>${dc}/${MAXLV} Level</span></div>
     <div class="track"><div class="fill" style="width:${pct}%"></div>
-      ${Array.from({length: MAXLV}, (_, i) => `<span class="dot ${isDone(i + 1) ? 'on' : ''}" style="left:${(i + 1) / MAXLV * 100}%"></span>`).join('')}
+      ${Array.from({length: MAXLV}, (_, i) => `<span class="dot ${isDone(i + 1) ? 'on' : ''} ${(i + 1) % 10 === 0 ? 'ms' : ''}" style="left:${(i + 1) / MAXLV * 100}%"></span>`).join('')}
       <span class="rk" style="left:${Math.max(3, pct)}%">🚀</span><span class="goal">🪐</span></div>
   </div>
-  <div class="foot">Fasa 1 • Tahap Mudah • Sains KSSR Tahun 1</div></div>`;
+  <div class="foot">Sains KSSR Tahun 1 • 2 • 3 &nbsp;|&nbsp; 30 Level • 3 Tahap</div></div>`;
 };
 
 RENDER['s-map'] = () => {
   const pos = ['l', 'c', 'r', 'c'];
-  const nodes = LV.map((L, i) => {
-    const n = i + 1, done = isDone(n), open = isOpen(n), st = done ? 'COMPLETED' : open ? 'UNLOCKED' : 'LOCKED', stars = (S.levels[n] || {}).stars || 0;
-    return `<button class="node ${pos[i % 4]} ${done ? 'done' : open ? 'open' : 'lock'}" data-act="lvl" data-v="${n}">
+  const node = n => {
+    const L = LV[n - 1], done = isDone(n), open = isOpen(n), st = done ? 'COMPLETED' : open ? 'UNLOCKED' : 'LOCKED', stars = (S.levels[n] || {}).stars || 0;
+    return `<button class="node ${pos[(n - 1) % 4]} ${done ? 'done' : open ? 'open' : 'lock'}" data-act="lvl" data-v="${n}" id="lv${n}">
       <div class="pl" style="--pc:${L.c}"><span>${open ? L.e : '🔒'}</span><b class="pn">${n}</b></div>
       <div><div class="nt">Level ${n}</div><div class="ns">${L.t}</div><span class="nst ${st.toLowerCase()}">${st}</span>
       <div class="nstars">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}">★</i>`).join('')}</div></div></button>`;
-  }).join('');
+  };
   $('#s-map').innerHTML = `<div class="wrap">${backHTML('Peta Angkasa')}
-    <div class="tier" style="--tier:#00E676">🟢 TAHAP MUDAH • TAHUN 1 • Level 1-10</div>
-    <div class="path">${nodes}</div>
-    <!-- FASA 2 AKAN DISAMBUNG DI SINI: Tahap Sederhana (Tahun 2) & Tahap Sukar (Tahun 3) -->
-    <div class="soon" style="--tier:#FFAB00">🔒 TAHAP SEDERHANA • TAHUN 2 (Level 11-20)<br><small>Akan dibuka dalam Fasa 2</small></div>
-    <div class="soon" style="--tier:#FF1744">🔒 TAHAP SUKAR • TAHUN 3 (Level 21-30)<br><small>Akan dibuka dalam Fasa 2</small></div></div>`;
+    ${TIERS.map(t => {
+      const ns = []; for (let n = t.a; n <= t.b; n++) ns.push(node(n));
+      const st = ns.length ? [...Array(t.b - t.a + 1)].reduce((a, _, i) => a + ((S.levels[t.a + i] || {}).stars || 0), 0) : 0;
+      return `<div class="tier" style="--tier:${t.col}">${t.ic} ${t.nm} • TAHUN ${t.th} • Level ${t.a}-${t.b}<br><small>Grid ${t.N}x${t.N} • ${t.qn} soalan • ⭐ ${st}/${(t.b - t.a + 1) * 3}</small></div>
+      <div class="path" style="--pathc:${t.col}">${ns.join('')}</div>`;
+    }).join('')}</div>`;
+  const cur = [...Array(MAXLV)].map((_, i) => i + 1).find(n => isOpen(n) && !isDone(n));
+  if (cur > 3) setTimeout(() => { const el = $('#lv' + cur); if (el) el.scrollIntoView({block: 'center'}); }, 50);
 };
 
 RENDER['s-ach'] = () => {
   $('#s-ach').innerHTML = `<div class="wrap">${backHTML('Pencapaian Saya')}
     <div class="stats4">
-      <div class="stat"><b>⭐ ${totalStars()}</b><small>Jumlah Bintang /30</small></div>
+      <div class="stat"><b>⭐ ${totalStars()}</b><small>Jumlah Bintang /${MAXLV * 3}</small></div>
       <div class="stat"><b>🪙 ${S.coins}</b><small>Syiling</small></div>
       <div class="stat"><b>💥 ${S.stats.lines}</b><small>Baris Dipecahkan</small></div>
       <div class="stat"><b>🧠 ${S.stats.correct}</b><small>Jawapan Betul</small></div>
@@ -634,10 +898,11 @@ RENDER['s-how'] = () => {
   const steps = [
     ['❓','Jawab Soalan Sains','Baca soalan dan pilih jawapan A, B, C atau D dalam masa 20 saat.'],
     ['🧱','Dapat 3 Blok','Jawapan betul = 3 blok baru + 10 mata. Jawapan salah = hilang 1 nyawa ❤️.'],
-    ['👆','Seret & Letak','Seret blok ke dalam grid 6x6. Bayang blok akan tunjuk tempat ia akan diletakkan.'],
+    ['👆','Seret & Letak','Seret blok ke dalam grid. Bayang blok akan tunjuk tempat ia akan diletakkan.'],
     ['💥','Pecahkan Baris','Penuhkan satu baris atau lajur untuk memecahkannya dan dapat mata bonus!'],
     ['🔥','Buat Combo','Pecahkan baris berturut-turut untuk combo +50 mata setiap kali.'],
-    ['⭐','Kumpul Bintang','Ada 5 soalan setiap level. Kumpul bintang dan syiling untuk buka level seterusnya.']
+    ['⭐','Kumpul Bintang','Kumpul bintang dan syiling. Tamatkan level untuk membuka level seterusnya.'],
+    ['🗺️','3 Tahap','🟢 Mudah (Tahun 1): grid 6x6, 5 soalan. 🟠 Sederhana (Tahun 2): grid 7x7, 6 soalan. 🔴 Sukar (Tahun 3): grid 8x8, 7 soalan.']
   ];
   $('#s-how').innerHTML = `<div class="wrap">${backHTML('Cara Bermain')}
     ${steps.map(s => `<div class="glass step"><span class="se">${s[0]}</span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('')}
@@ -652,37 +917,43 @@ let G = null, CELLS = [], D = null;
 const used = new Set();   // soalan yang sudah keluar dalam sesi ini
 
 function pickQs(n) {
-  const pool = n === 10 ? QB : QB.filter(q => q.level === n);
+  const T = tierOf(n), fin = n === T.b, need = T.qn;
+  const pool = fin ? QB.filter(q => q.level >= T.a && q.level <= T.b) : QB.filter(q => q.level === n);
   let avail = pool.filter(q => !used.has(q.id));
-  if (avail.length < 5) { pool.forEach(q => used.delete(q.id)); avail = pool.slice(); }
+  if (avail.length < need) { pool.forEach(q => used.delete(q.id)); avail = pool.slice(); }
   avail = shuffle(avail);
   let pick = [];
-  if (n === 10) {   // campur topik berbeza
+  if (fin) {   // ujian akhir: campur topik berbeza
     const tops = new Set();
-    for (const q of avail) { if (pick.length < 5 && !tops.has(q.topik)) { pick.push(q); tops.add(q.topik); } }
+    for (const q of avail) { if (pick.length < need && !tops.has(q.topik)) { pick.push(q); tops.add(q.topik); } }
   }
-  for (const q of avail) if (pick.length < 5 && !pick.includes(q)) pick.push(q);
+  for (const q of avail) if (pick.length < need && !pick.includes(q)) pick.push(q);
   pick.forEach(q => used.add(q.id));
   return pick;
 }
 const dims = p => ({rows: Math.max(...p.cells.map(c => c[0])) + 1, cols: Math.max(...p.cells.map(c => c[1])) + 1});
-const canPlace = (b, p, r, c) => p.cells.every(([dr, dc]) => { const rr = r + dr, cc = c + dc; return rr >= 0 && rr < 6 && cc >= 0 && cc < 6 && !b[rr * 6 + cc]; });
-const anyFit = (b, p) => { for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (canPlace(b, p, r, c)) return true; return false; };
-function makePiece(shape) { const cols = THEMES[S.theme].c; return {cells: shape || SHAPES[Math.floor(Math.random() * SHAPES.length)], color: cols[Math.floor(Math.random() * cols.length)]}; }
+const NN = () => (G ? G.N : 6);
+const canPlace = (b, p, r, c) => { const N = NN(); return p.cells.every(([dr, dc]) => { const rr = r + dr, cc = c + dc; return rr >= 0 && rr < N && cc >= 0 && cc < N && !b[rr * N + cc]; }); };
+const anyFit = (b, p) => { const N = NN(); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (canPlace(b, p, r, c)) return true; return false; };
+const shapesFor = () => G && G.T ? SHAPES.concat(G.T.extra) : SHAPES;
+function makePiece(shape) { const cols = THEMES[S.theme].c, sh = shapesFor(); return {cells: shape || sh[Math.floor(Math.random() * sh.length)], color: cols[Math.floor(Math.random() * cols.length)]}; }
 function genTray() {
+  for (let k = 0; k < 60; k++) { const t = [makePiece(), makePiece(), makePiece()]; if (t.every(p => anyFit(G.board, p))) return t; }
   for (let k = 0; k < 40; k++) { const t = [makePiece(), makePiece(), makePiece()]; if (t.some(p => anyFit(G.board, p))) return t; }
   const fits = SHAPES.filter(s => anyFit(G.board, {cells: s}));
   return [makePiece(fits[0] || SHAPES[0]), makePiece(), makePiece()];
 }
 function fullLines(b) {
   const rows = [], cols = [];
-  for (let i = 0; i < 6; i++) { let r = true, c = true; for (let k = 0; k < 6; k++) { if (!b[i * 6 + k]) r = false; if (!b[k * 6 + i]) c = false; } if (r) rows.push(i); if (c) cols.push(i); }
+  const N = NN();
+  for (let i = 0; i < N; i++) { let r = true, c = true; for (let k = 0; k < N; k++) { if (!b[i * N + k]) r = false; if (!b[k * N + i]) c = false; } if (r) rows.push(i); if (c) cols.push(i); }
   return {rows, cols};
 }
 
 function startLevel(n) {
   closeAllOv(); stopTimer();
-  G = {n, qs: pickQs(n), qi: 0, lives: 3, score: 0, correct: 0, wrong: 0, board: Array(36).fill(null), tray: [null, null, null], streak: 0, lines: 0, paused: false, over: false, busy: true, t0: performance.now(), pauseAt: 0, pausedMs: 0, raf: 0, cur: null};
+  const T = tierOf(n);
+  G = {n, T, N: T.N, qn: T.qn, qs: pickQs(n), qi: 0, lives: 3, score: 0, correct: 0, wrong: 0, board: Array(T.N * T.N).fill(null), tray: [null, null, null], streak: 0, lines: 0, paused: false, over: false, busy: true, t0: performance.now(), pauseAt: 0, pausedMs: 0, raf: 0, cur: null};
   show('s-game');
   setTimeout(askQuestion, 550);
 }
@@ -692,14 +963,14 @@ RENDER['s-game'] = () => {
   $('#s-game').innerHTML = `<div class="gwrap">
     <div class="glass hud" id="hud">
       <div class="hrow"><button class="ib" data-act="pause" aria-label="Jeda">⏸</button>
-        <div class="lvname"><span class="title">LEVEL ${G.n}</span><small>${L.e} ${L.t}</small></div>
+        <div class="lvname"><span class="title">LEVEL ${G.n}</span><small>${G.T.ic} ${L.e} ${L.t}</small></div>
         <button class="ib" data-act="sound" id="sndBtn" aria-label="Bunyi">${S.sound ? '🔊' : '🔇'}</button></div>
       <div class="hrow2"><div class="lives" id="hLives"></div>
         <div class="sc"><small>MARKAH</small><b id="hScore">0</b></div>
-        <div class="qc"><small>SOALAN</small><b id="hQ">1/5</b></div>
+        <div class="qc"><small>SOALAN</small><b id="hQ">1/${G.qn}</b></div>
         <div class="hav" id="hAv">${av(S.avatar).e}</div></div>
     </div>
-    <div id="board">${'<div class="cell"></div>'.repeat(36)}</div>
+    <div id="board" style="grid-template-columns:repeat(${G.N},1fr);grid-template-rows:repeat(${G.N},1fr);gap:${G.N > 6 ? 3 : 4}px">${'<div class="cell"></div>'.repeat(G.N * G.N)}</div>
     <div id="tray"></div></div>`;
   CELLS = [...document.querySelectorAll('#board .cell')];
   layout(); hud(); renderBoard([]); renderTray(false);
@@ -710,14 +981,14 @@ function layout() {
   let bs = Math.min(W * .94, 480, (H - hudEl.offsetHeight - 66) * .75);
   bs = Math.max(210, Math.floor(bs));
   ROOT.style.setProperty('--bs', bs + 'px');
-  ROOT.style.setProperty('--tc', Math.floor(bs / 6 * .5) + 'px');
+  ROOT.style.setProperty('--tc', Math.floor(Math.min(bs / G.N * .62, bs / 12)) + 'px');
 }
 const TC = () => parseFloat(getComputedStyle(ROOT).getPropertyValue('--tc')) || 28;
 function hud() {
   if (!G || !$('#hLives')) return;
   $('#hLives').innerHTML = [0, 1, 2].map(i => `<span class="${i < G.lives ? '' : 'dead'}">❤️</span>`).join('');
   $('#hScore').textContent = G.score;
-  $('#hQ').textContent = Math.min(G.qi + 1, 5) + '/5';
+  $('#hQ').textContent = Math.min(G.qi + 1, G.qn) + '/' + G.qn;
 }
 function addScore(v) { G.score += v; const s = $('#hScore'); if (s) { s.textContent = G.score; s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); } }
 function renderBoard(newI) {
@@ -763,14 +1034,15 @@ function dragMove(e) {
   const c0 = CELLS[0].getBoundingClientRect();
   const col = Math.round((x - c0.left) / D.pitch), row = Math.round((y - c0.top) / D.pitch);
   clearPv(); D.ok = false;
-  if (col > -D.cols && col < 6 && row > -D.rows && row < 6) {
+  const N = G.N;
+  if (col > -D.cols && col < N && row > -D.rows && row < N) {
     const ok = canPlace(G.board, D.p, row, col); D.ok = ok; D.r = row; D.c = col;
-    D.p.cells.forEach(([dr, dc]) => { const rr = row + dr, cc = col + dc; if (rr >= 0 && rr < 6 && cc >= 0 && cc < 6) { const ce = CELLS[rr * 6 + cc]; ce.classList.add(ok ? 'pv' : 'bad'); ce.style.setProperty('--c', D.p.color); } });
+    D.p.cells.forEach(([dr, dc]) => { const rr = row + dr, cc = col + dc; if (rr >= 0 && rr < N && cc >= 0 && cc < N) { const ce = CELLS[rr * N + cc]; ce.classList.add(ok ? 'pv' : 'bad'); ce.style.setProperty('--c', D.p.color); } });
     if (ok) {
-      const b = G.board.slice(); D.p.cells.forEach(([dr, dc]) => b[(row + dr) * 6 + col + dc] = D.p.color);
+      const b = G.board.slice(); D.p.cells.forEach(([dr, dc]) => b[(row + dr) * N + col + dc] = D.p.color);
       const fl = fullLines(b);
-      fl.rows.forEach(r => { for (let k = 0; k < 6; k++) CELLS[r * 6 + k].classList.add('line'); });
-      fl.cols.forEach(c => { for (let k = 0; k < 6; k++) CELLS[k * 6 + c].classList.add('line'); });
+      fl.rows.forEach(r => { for (let k = 0; k < N; k++) CELLS[r * N + k].classList.add('line'); });
+      fl.cols.forEach(c => { for (let k = 0; k < N; k++) CELLS[k * N + c].classList.add('line'); });
     }
   }
 }
@@ -786,7 +1058,8 @@ function dragEnd() {
 
 function place(idx, r, c) {
   const p = G.tray[idx], newI = [];
-  p.cells.forEach(([dr, dc]) => { const i = (r + dr) * 6 + c + dc; G.board[i] = p.color; newI.push(i); });
+  const N = G.N;
+  p.cells.forEach(([dr, dc]) => { const i = (r + dr) * N + c + dc; G.board[i] = p.color; newI.push(i); });
   G.tray[idx] = null; addScore(p.cells.length * 10); SFX.place();
   renderBoard(newI); renderTray(false);
   const {rows, cols} = fullLines(G.board), n = rows.length + cols.length;
@@ -796,8 +1069,8 @@ function place(idx, r, c) {
   const bonus = G.streak > 1 ? 50 * (G.streak - 1) : 0;
   setTimeout(() => {
     const idxs = new Set();
-    rows.forEach(rr => { for (let k = 0; k < 6; k++) idxs.add(rr * 6 + k); });
-    cols.forEach(cc => { for (let k = 0; k < 6; k++) idxs.add(k * 6 + cc); });
+    rows.forEach(rr => { for (let k = 0; k < N; k++) idxs.add(rr * N + k); });
+    cols.forEach(cc => { for (let k = 0; k < N; k++) idxs.add(k * N + cc); });
     idxs.forEach(i => { const b = CELLS[i].firstChild; if (b) b.classList.add('clear'); const rc = CELLS[i].getBoundingClientRect(); burst(rc.left + rc.width / 2, rc.top + rc.height / 2, G.board[i]); });
     SFX.pop(); shakeApp();
     const br = $('#board').getBoundingClientRect();
@@ -813,11 +1086,17 @@ function afterPlace() {
   if (G.over) return;
   if (G.tray.every(x => !x)) {
     G.qi++; renderTray(false);
-    if (G.qi >= 5) { G.busy = true; setTimeout(finishLevel, 600); }
+    if (G.qi >= G.qn) { G.busy = true; setTimeout(finishLevel, 600); }
     else { G.busy = true; setTimeout(askQuestion, 600); }
     return;
   }
-  if (!G.tray.some(p => p && anyFit(G.board, p))) { G.busy = true; setTimeout(() => gameOver('Tiada ruang untuk meletakkan blok!'), 700); }
+  if (!G.tray.some(p => p && anyFit(G.board, p))) noSpace();
+}
+// Tiada ruang: jika semua soalan sudah dijawab, level tetap selesai; jika belum, Game Over
+function noSpace() {
+  G.busy = true;
+  if (G.qi >= G.qn - 1) { G.tray = [null, null, null]; G.qi = G.qn; toast('🧱 Grid penuh! Semua soalan sudah dijawab.'); setTimeout(finishLevel, 900); }
+  else setTimeout(() => gameOver('Tiada ruang untuk meletakkan blok!'), 700);
 }
 
 /* --- soalan --- */
@@ -828,7 +1107,7 @@ function askQuestion() {
   const opts = shuffle(L.split('').map(k => ({t: q.pilihan[k], ok: k === q.jawapan})));
   G.cur = {q, opts, done: false};
   $('#ov-q').innerHTML = `<div class="glass card" id="qcard">
-    <div class="qtop"><span class="chip">❓ Soalan ${G.qi + 1}/5</span><span class="chip c2">${q.topik}</span><span class="sp"></span><button class="ib sm" data-act="pause" aria-label="Jeda">⏸</button></div>
+    <div class="qtop"><span class="chip">❓ Soalan ${G.qi + 1}/${G.qn}</span><span class="chip c2">${q.topik}</span><span class="sp"></span><button class="ib sm" data-act="pause" aria-label="Jeda">⏸</button></div>
     <div class="tbar"><div id="tfill"></div></div><div class="tnum">⏱ <span id="tnum">20</span> saat</div>
     <h3 class="qtext">${q.soalan}</h3>
     <div class="opts">${opts.map((o, i) => `<button class="btn opt" style="--bc:${OPTC[i]}" data-act="ans" data-v="${i}"><span class="lt">${L[i]}</span><span>${o.t}</span></button>`).join('')}</div>
@@ -869,7 +1148,7 @@ function answer(i) {
     setTimeout(() => {
       if (!G || G.over) return;
       closeOv('ov-q'); G.tray = genTray(); renderTray(true); SFX.drop(); G.busy = false;
-      if (!G.tray.some(p => anyFit(G.board, p))) { G.busy = true; setTimeout(() => gameOver('Tiada ruang untuk meletakkan blok!'), 700); }
+      if (!G.tray.some(p => anyFit(G.board, p))) noSpace();
     }, 1400);
   } else wrongAns(okI, false);
 }
@@ -900,7 +1179,7 @@ function contQ() {
   closeOv('ov-q'); if (!G || G.over) return;
   G.qi++; G.cur = null;
   if (G.lives <= 0) gameOver('Nyawa sudah habis!');
-  else if (G.qi >= 5) finishLevel();
+  else if (G.qi >= G.qn) finishLevel();
   else { hud(); setTimeout(askQuestion, 350); }
 }
 
@@ -931,8 +1210,9 @@ function finishLevel() {
     S.rewards.push(n); coins += 100;
     AVATARS.filter(a => a.req === n).forEach(a => { if (!S.avatars.includes(a.id)) S.avatars.push(a.id); rewards.push(`${a.e} Avatar baru: ${a.n}`); });
     Object.entries(THEMES).filter(([, t]) => t.req === n).forEach(([k, t]) => { if (!S.themes.includes(k)) S.themes.push(k); rewards.push(`🎨 Tema blok baru: ${t.n}`); });
-    rewards.push('🏅 Lencana: Saintis Tahun 1');
+    const bd = BADGES.find(b => b.id === 'tahun' + tierOf(n).th); if (bd) rewards.push(`${bd.e} Lencana: ${bd.n}`);
   }
+  if (first && n < MAXLV && tierOf(n + 1) !== tierOf(n)) { const nt = tierOf(n + 1); rewards.push(`🔓 ${nt.nm} (Tahun ${nt.th}) kini dibuka! Grid ${nt.N}x${nt.N}, ${nt.qn} soalan setiap level.`); }
   S.coins += coins; S.stats.games++;
   checkBadges(); save();
   RES = {n, score: G.score, correct: G.correct, wrong: G.wrong, acc, stars, time: elapsed(), coins, rewards, hitT, hitA};
@@ -974,6 +1254,9 @@ function checkBadges() {
   if (S.stats.maxCombo >= 1) add('combo');
   if (S.stats.correct >= 25) add('correct25');
   if (isDone(10)) add('tahun1');
+  if (isDone(20)) add('tahun2');
+  if (isDone(30)) add('tahun3');
+  if (totalStars() >= 60) add('stars60');
 }
 
 /* ---------- TINDAKAN BUTANG ---------- */
@@ -994,8 +1277,8 @@ const ACT = {
   },
   avatar: () => { $('#ov-av').innerHTML = `<div class="glass card"><h2 class="title h2" style="margin-bottom:12px">Pilih Avatar</h2><div class="avgrid">${avatarGrid(S.avatar, 'setAv')}</div><button class="btn full" style="--bc:#5C6BC0;margin-top:16px" data-act="closeAv">TUTUP</button></div>`; openOv('ov-av'); },
   closeAv: () => closeOv('ov-av'),
-  setAv: v => { if (!S.avatars.includes(v)) return toast('🔒 Tamatkan Level 10 untuk buka avatar ini'); S.avatar = v; save(); closeOv('ov-av'); toast(`${av(v).e} Avatar ditukar!`); if (RENDER[curScreen] && curScreen !== 's-game') RENDER[curScreen](); },
-  theme: v => { if (!S.themes.includes(v)) return toast('🔒 Tamatkan Level 10 untuk buka tema ini'); S.theme = v; save(); RENDER['s-ach'](); toast('🎨 Tema blok ditukar!'); },
+  setAv: v => { if (!S.avatars.includes(v)) return toast(`🔒 Tamatkan Level ${av(v).req} untuk buka avatar ini`); S.avatar = v; save(); closeOv('ov-av'); toast(`${av(v).e} Avatar ditukar!`); if (RENDER[curScreen] && curScreen !== 's-game') RENDER[curScreen](); },
+  theme: v => { if (!S.themes.includes(v)) return toast(`🔒 Tamatkan Level ${THEMES[v].req} untuk buka tema ini`); S.theme = v; save(); RENDER['s-ach'](); toast('🎨 Tema blok ditukar!'); },
   sound: () => {
     S.sound = !S.sound; save(); if (S.sound) SFX.click();
     if (curScreen === 's-home') RENDER['s-home']();
