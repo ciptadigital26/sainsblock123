@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>GEMVA Science Block Master</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ceria, premium, untuk murid Tahun 1-3
+   IDEA: konsol permainan di makmal sains angkasa lepas
+   PICTURE: grid blok neon 3D berkilat dalam panel kaca bercahaya
+   COLOUR and TYPE: ruang angkasa ungu ke biru + neon; Baloo 2 & Nunito
+   LAYOUT: mobile-first, satu lajur, skrin penuh tanpa overflow */
+:root{--bg1:#1A0B2E;--bg2:#0A1A3F;--cy:#00E5FF;--pk:#FF2E93;--ye:#FFD600;--gr:#00E676;--or:#FF6D00;--pu:#7C4DFF;--bs:340px;--tc:28px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg,var(--bg1) 0%,#160F3A 50%,var(--bg2) 100%);color:#fff;font-family:'Nunito',system-ui,sans-serif;font-weight:800;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 25%,rgba(255,46,147,.18),transparent 70%),radial-gradient(45% 35% at 80% 70%,rgba(0,229,255,.13),transparent 70%),radial-gradient(35% 30% at 70% 15%,rgba(124,77,255,.24),transparent 70%);animation:neb 30s ease-in-out infinite alternate}
+@keyframes neb{to{transform:translate(3%,-2%) scale(1.08)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+#app{position:relative;z-index:1;height:100%}
+#app.shake{animation:shake .4s}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;padding:max(12px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}
+.screen.on{display:block;animation:fadeIn .35s ease}
+#s-game{overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,0)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
+
+.title{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;background:linear-gradient(180deg,#FFF176 0%,#FFD600 40%,#FF6D00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #8a3200) drop-shadow(0 6px 10px rgba(0,0,0,.45));line-height:1.05;margin:0}
+.h2{font-size:30px;text-align:center}
+.glass{background:rgba(255,255,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.45);border-radius:24px;box-shadow:0 0 18px rgba(140,200,255,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.pad{padding:18px}
+
+.btn{--bc:#7C4DFF;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;min-height:60px;border-radius:20px;border:0;color:#fff;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:6px 18px;font-size:19px;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.3);background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 65%,#fff) 0%,var(--bc) 55%);box-shadow:0 6px 0 color-mix(in srgb,var(--bc) 55%,#000),0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.45);transition:transform .08s,box-shadow .08s,filter .2s;line-height:1.1}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--bc) 55%,#000),0 3px 8px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.45)}
+.btn:disabled{cursor:default}
+.btn.b-play{background:linear-gradient(90deg,#00E676,#00E5FF);box-shadow:0 7px 0 #00796B,0 0 28px rgba(0,229,255,.6),inset 0 2px 0 rgba(255,255,255,.6);font-size:28px;min-height:76px;animation:glow 1.8s ease-in-out infinite}
+.btn.b-play:active{box-shadow:0 1px 0 #00796B,0 0 18px rgba(0,229,255,.5)}
+@keyframes glow{50%{filter:brightness(1.15);box-shadow:0 7px 0 #00796B,0 0 44px rgba(0,229,255,.9),inset 0 2px 0 rgba(255,255,255,.6)}}
+.full{width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ib{width:48px;height:48px;border-radius:16px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.3);flex:none}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.ib.sm{width:42px;height:42px;font-size:18px}
+.back{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back h2{font-size:28px}
+
+/* logo */
+.logo{position:relative;padding:22px 0 6px;text-align:center}
+.gname{font-size:clamp(56px,17vw,80px);letter-spacing:3px}
+.gsub{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:clamp(16px,4.8vw,22px);letter-spacing:3px;color:#00E5FF;text-shadow:0 0 12px rgba(0,229,255,.7),0 3px 0 #004d66;margin-top:-4px}
+.tag{font-size:14px;color:#FFE9A8;margin-top:6px}
+.orbit{position:absolute;left:3%;top:10px;width:70px;height:70px;animation:float 4s ease-in-out infinite}
+.planet{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),transparent 32%),repeating-linear-gradient(100deg,#7C4DFF 0 12px,#FF2E93 12px 22px,#7C4DFF 22px 34px);background-size:100% 100%,68px 100%;animation:prot 5s linear infinite;box-shadow:inset -10px -8px 18px rgba(0,0,0,.55),0 0 22px rgba(255,46,147,.55)}
+@keyframes prot{to{background-position:0 0,68px 0}}
+.ring{position:absolute;left:-24%;top:38%;width:148%;height:26%;border-radius:50%;border:3px solid rgba(255,214,0,.85);transform:rotate(-18deg);box-shadow:0 0 10px rgba(255,214,0,.6)}
+.rocket{position:absolute;right:4%;top:8px;font-size:54px;animation:rk 3s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(255,109,0,.7))}
+@keyframes rk{50%{transform:translate(-4px,-14px) rotate(-6deg)}}
+.logo.sm .orbit{width:48px;height:48px}.logo.sm .rocket{font-size:38px}.logo.sm .gname{font-size:54px}
+
+/* form */
+.lbl{display:block;margin:14px 0 6px;font-size:15px;color:#BDEBFF}
+.inp{width:100%;min-height:54px;border-radius:16px;border:2px solid rgba(255,255,255,.4);background:rgba(10,10,40,.45);color:#fff;font:800 18px 'Nunito',system-ui,sans-serif,sans-serif;padding:0 16px;outline:none;user-select:text;-webkit-user-select:text}
+.inp:focus{border-color:#00E5FF;box-shadow:0 0 0 3px rgba(0,229,255,.3)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.segb{min-height:50px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:800 16px 'Nunito',system-ui,sans-serif;cursor:pointer}
+.segb.on{background:linear-gradient(180deg,#FFD600,#FF6D00);border-color:#FFF176;color:#3a1500}
+.err{color:#FF8A80;min-height:20px;margin:8px 0 0;font-size:15px}
+.avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.avb{border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:8px 4px;cursor:pointer;font:800 12px 'Nunito',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px;justify-content:center}
+.avb .ae{font-size:40px;line-height:1.1}
+.avb.on{border-color:#00E5FF;background:rgba(0,229,255,.2);box-shadow:0 0 16px rgba(0,229,255,.6)}
+.avb.lock{opacity:.45}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:50px;background:radial-gradient(circle at 35% 30%,#fff9,transparent 40%),linear-gradient(160deg,#7C4DFF,#00E5FF);box-shadow:0 0 0 3px #fff8,0 0 20px rgba(0,229,255,.6),inset 0 -6px 10px rgba(0,0,0,.3);border:0;cursor:pointer;flex:none;position:relative}
+.avatar .ed{position:absolute;right:-4px;bottom:-2px;font-size:16px;background:#FFD600;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;box-shadow:0 2px 0 #a76b00}
+
+/* home */
+.prof{display:flex;gap:14px;align-items:center;padding:16px;margin-top:10px}
+.pname{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:24px;line-height:1.1;overflow-wrap:anywhere}
+.pclass{color:#BDEBFF;font-size:14px}
+.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.3);font-size:14px;white-space:nowrap}
+.chip.c2{background:rgba(124,77,255,.45)}
+.linkb{background:none;border:0;color:#80DEEA;font:800 13px 'Nunito',system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0 0}
+.journey{padding:14px 16px;margin-top:16px}
+.jt{display:flex;justify-content:space-between;font-size:14px;color:#BDEBFF;margin-bottom:10px}
+.track{position:relative;height:16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);margin:18px 14px 6px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#00E676,#00E5FF,#7C4DFF);box-shadow:0 0 12px rgba(0,229,255,.7);transition:width 1s}
+.track .dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);transform:translate(-50%,-50%)}
+.track .dot.on{background:#FFD600;box-shadow:0 0 6px #FFD600}
+.track .rk{position:absolute;top:50%;font-size:28px;transform:translate(-50%,-62%) rotate(45deg);transition:left 1s;filter:drop-shadow(0 0 8px rgba(255,109,0,.8))}
+.track .goal{position:absolute;right:-14px;top:50%;transform:translateY(-55%);font-size:22px}
+.foot{text-align:center;color:#9FA8DA;font-size:12px;margin-top:16px}
+
+/* map */
+.tier{border-radius:18px;padding:10px 14px;text-align:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:18px;background:color-mix(in srgb,var(--tier) 25%,transparent);border:2px solid var(--tier);box-shadow:0 0 16px color-mix(in srgb,var(--tier) 50%,transparent);margin:6px 0 14px}
+.path{position:relative;display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
+.path::before{content:'';position:absolute;left:50%;top:20px;bottom:20px;border-left:4px dashed rgba(0,229,255,.35);transform:translateX(-50%)}
+.node{position:relative;width:84%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:22px;border:1.5px solid rgba(255,255,255,.4);background:rgba(20,14,60,.72);color:#fff;cursor:pointer;text-align:left;font-family:'Nunito',system-ui,sans-serif;backdrop-filter:blur(8px);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.node:active{transform:translateY(3px)}
+.node.l{margin-right:auto}.node.r{margin-left:auto}.node.c{margin:0 auto}
+.node.open{border-color:#00E5FF;box-shadow:0 5px 0 rgba(0,0,0,.35),0 0 20px rgba(0,229,255,.5);animation:float 3s ease-in-out infinite}
+.node.done{border-color:#00E676}
+.node.lock{opacity:.6}
+.pl{width:66px;height:66px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:30px;position:relative;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8),transparent 30%),radial-gradient(circle at 50% 50%,var(--pc) 45%,color-mix(in srgb,var(--pc) 40%,#000) 100%);box-shadow:0 0 16px color-mix(in srgb,var(--pc) 70%,transparent),inset -6px -6px 12px rgba(0,0,0,.35)}
+.node.lock .pl{filter:grayscale(.85)}
+.pn{position:absolute;right:-6px;bottom:-4px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:15px;background:#1A0B2E;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.nt{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:20px;line-height:1}
+.ns{font-size:14px;color:#D1C4E9;line-height:1.2}
+.nst{display:inline-block;margin-top:4px;font-size:11px;padding:2px 8px;border-radius:999px;letter-spacing:.5px}
+.nst.locked{background:#455A64}.nst.unlocked{background:#00838F}.nst.completed{background:#2E7D32}
+.nstars i{font-style:normal;font-size:18px;color:rgba(255,255,255,.25);margin-right:1px}
+.nstars i.on{color:#FFD600;text-shadow:0 0 8px #FFD600}
+.soon{border-radius:20px;padding:14px;text-align:center;border:2px dashed var(--tier);background:color-mix(in srgb,var(--tier) 14%,transparent);color:#eee;font-size:15px;margin-top:12px}
+
+/* achievements & how */
+.sect{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:22px;margin:18px 0 10px;color:#FFE082}
+.stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:12px;text-align:center;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2)}
+.stat b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:28px;line-height:1.1;color:#FFD600}
+.stat small{font-size:13px;color:#BDEBFF}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.badge{padding:12px;border-radius:18px;text-align:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25)}
+.badge .be{font-size:40px;display:block}
+.badge.got{background:linear-gradient(160deg,rgba(255,214,0,.25),rgba(255,109,0,.2));border-color:#FFD600;box-shadow:0 0 14px rgba(255,214,0,.4)}
+.badge.no .be{filter:grayscale(1);opacity:.45}
+.badge .bn{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:16px;line-height:1.1}
+.badge .bd{font-size:12px;color:#D1C4E9}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thb{padding:12px;border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:800 14px 'Nunito',system-ui,sans-serif}
+.thb.on{border-color:#00E5FF;box-shadow:0 0 14px rgba(0,229,255,.6)}
+.thb.lock{opacity:.5}
+.mini{display:flex;gap:4px;justify-content:center;margin-bottom:8px}
+.mini span{width:20px;height:20px;position:relative;display:block}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px;margin-bottom:10px}
+.step .se{font-size:38px;flex:none;width:52px;text-align:center}
+.step h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:20px;margin:0;color:#FFE082}
+.step p{margin:2px 0 0;font-size:16px;line-height:1.4;color:#F3E5F5}
+table.sk{width:100%;border-collapse:collapse;font-size:15px}
+table.sk td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.15)}
+table.sk td:last-child{text-align:right;color:#FFD600;white-space:nowrap}
+
+/* game */
+.gwrap{display:flex;flex-direction:column;align-items:center;height:100%;max-width:560px;margin:0 auto}
+.hud{width:100%;padding:8px 10px;border-radius:20px}
+.hrow{display:flex;align-items:center;gap:8px}
+.lvname{flex:1;text-align:center;line-height:1}
+.lvname .title{font-size:24px;display:block}
+.lvname small{font-size:12px;color:#BDEBFF}
+.hrow2{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+.lives{font-size:22px;letter-spacing:1px;white-space:nowrap}
+.lives .dead{filter:grayscale(1);opacity:.3}
+.sc,.qc{text-align:center;line-height:1}
+.sc small,.qc small{display:block;font-size:10px;color:#BDEBFF;letter-spacing:1px}
+.sc b{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:26px;color:#FFD600;text-shadow:0 0 10px rgba(255,214,0,.6);display:inline-block}
+.sc b.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.qc b{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:22px}
+.hav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(160deg,#7C4DFF,#00E5FF);box-shadow:0 0 0 2px #fff8;flex:none}
+.hav.jump{animation:jump .8s}
+@keyframes jump{0%,100%{transform:none}30%{transform:translateY(-22px) rotate(-12deg) scale(1.15)}55%{transform:translateY(0) scale(.95)}75%{transform:translateY(-10px) rotate(8deg)}}
+#board{width:var(--bs);height:var(--bs);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:4px;padding:7px;margin:12px auto 0;border-radius:22px;background:rgba(10,8,40,.6);border:2px solid rgba(0,229,255,.5);box-shadow:0 0 26px rgba(0,229,255,.3),inset 0 0 26px rgba(124,77,255,.3);touch-action:none;flex:none}
+.cell{position:relative;border-radius:22%;background:rgba(255,255,255,.07);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.cell.pv::before,.cell.bad::before{content:'';position:absolute;inset:0;border-radius:22%;z-index:2}
+.cell.pv::before{background:var(--c);opacity:.5;box-shadow:0 0 12px var(--c)}
+.cell.bad::before{background:#FF1744;opacity:.35}
+.cell.line::after{content:'';position:absolute;inset:-2px;border-radius:24%;border:2px solid #fff;box-shadow:0 0 12px #fff;z-index:3;animation:blink .5s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.blk{position:absolute;inset:0;border-radius:22%;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 62%,#000) 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.28),0 3px 5px rgba(0,0,0,.45),0 0 9px color-mix(in srgb,var(--c) 55%,transparent)}
+.blk::after{content:'';position:absolute;left:14%;top:9%;width:52%;height:28%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.blk.drop{animation:drop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes drop{0%{transform:translateY(-70%) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.blk.clear{animation:clr .38s forwards}
+@keyframes clr{40%{transform:scale(1.3);filter:brightness(2.2)}100%{transform:scale(0) rotate(40deg);opacity:0}}
+#tray{display:flex;justify-content:space-around;align-items:center;width:min(100%,520px);height:calc(var(--tc)*4 + 26px);margin-top:12px;border-radius:22px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25);touch-action:none;flex:none}
+.slot{flex:1;height:100%;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.piece{position:relative;touch-action:none}
+.piece .blk{inset:auto}
+.piece.in{animation:pin .6s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pin{0%{transform:translateY(-90px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.piece.nofit{opacity:.35;filter:grayscale(.6)}
+.slot.lift .piece{opacity:.15}
+.trayhint{font-size:14px;color:#BDEBFF;text-align:center;padding:0 10px}
+.drag{position:fixed;left:0;top:0;z-index:80;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.55))}
+.drag .blk{inset:auto}
+.floattxt{position:fixed;z-index:85;pointer-events:none;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:34px;color:#FFD600;text-shadow:0 3px 0 #8a3200,0 0 18px rgba(255,214,0,.8);transform:translate(-50%,-50%);animation:ft 1.1s ease-out forwards;white-space:nowrap}
+.floattxt.combo{color:#FF2E93;text-shadow:0 3px 0 #5c0030,0 0 18px rgba(255,46,147,.9);font-size:28px}
+@keyframes ft{0%{opacity:0;transform:translate(-50%,-20%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+.flystar{position:fixed;z-index:96;font-size:30px;pointer-events:none;transform:translate(-50%,-50%)}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(5,3,20,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+#ov-pause,#ov-over,#ov-av{z-index:60}
+.card{width:min(100%,540px);max-height:94dvh;overflow-y:auto;padding:16px;animation:pop .4s ease;background:rgba(40,25,90,.55)}
+.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qtop .sp{flex:1}
+.tbar{height:14px;border-radius:9px;background:rgba(0,0,0,.4);margin-top:12px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+#tfill{height:100%;width:100%;border-radius:9px;background:#00E676;box-shadow:0 0 10px currentColor}
+.tnum{text-align:right;font-size:13px;color:#BDEBFF;margin-top:3px}
+.qtext{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:clamp(20px,5.6vw,26px);line-height:1.3;margin:6px 0 14px;text-align:center}
+.opts{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{justify-content:flex-start;text-align:left;width:100%;min-height:64px;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:19px;padding:8px 12px}
+.opt .lt{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.3);display:grid;place-items:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:22px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.opt.ok{--bc:#00C853 !important;animation:okp .7s ease 2}
+@keyframes okp{50%{transform:scale(1.05);box-shadow:0 6px 0 #1b5e20,0 0 30px #00E676}}
+.opt.no{--bc:#FF1744 !important}
+.opt.dim{opacity:.4}
+.card.shake{animation:shake .45s}
+.good{margin-top:14px;text-align:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:22px;color:#B9F6CA;animation:pop .4s}
+.exp{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:18px;background:rgba(0,0,0,.3);border:1.5px solid rgba(255,214,0,.6);animation:pop .4s}
+.exp .ee{font-size:54px;flex:none;animation:float 2s ease-in-out infinite}
+.exp b{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:20px;color:#FF8A80}
+.exp p{margin:4px 0 0;font-size:16px;line-height:1.35}
+.hl{color:#69F0AE}
+.pen{color:#FFF9C4}
+.menu{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.ovt{font-size:40px;text-align:center}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-150%);z-index:97;padding:12px 18px;border-radius:18px;background:rgba(30,20,80,.92);border:2px solid #FFD600;box-shadow:0 0 18px rgba(255,214,0,.5);font-size:16px;transition:transform .35s cubic-bezier(.3,1.5,.5,1);max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+
+/* result */
+.trophyWrap{position:relative;height:170px;display:grid;place-items:center;perspective:600px;margin-top:6px}
+.rays{position:absolute;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,0,.35) 0 10deg,transparent 10deg 24deg);animation:spin 8s linear infinite;mask:radial-gradient(circle,#000 30%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.trophy{font-size:104px;animation:spinY 3s linear infinite;filter:drop-shadow(0 0 22px rgba(255,214,0,.9)) drop-shadow(0 10px 8px rgba(0,0,0,.5));transform-style:preserve-3d}
+@keyframes spinY{to{transform:rotateY(360deg)}}
+.stars3{display:flex;justify-content:center;gap:10px;margin:8px 0 12px}
+.stars3 .st{font-size:54px;color:rgba(255,255,255,.2);line-height:1}
+.stars3 .st.on{color:#FFD600;text-shadow:0 0 18px #FFD600,0 4px 0 #b26a00;animation:starIn .6s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes starIn{0%{transform:scale(0) rotate(-180deg);opacity:0}100%{transform:none;opacity:1}}
+.who{display:flex;align-items:center;gap:10px;justify-content:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:20px}
+.crit{font-size:14px;color:#D1C4E9;text-align:left;margin-top:12px;line-height:1.6}
+.crit .y{color:#69F0AE}
+.reward{margin-top:14px;padding:14px;border-radius:20px;background:linear-gradient(160deg,rgba(255,46,147,.3),rgba(124,77,255,.3));border:2px solid #FF2E93;text-align:center;animation:pop .6s .5s both}
+.btnrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.btnrow .btn{font-size:17px;padding:6px 8px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="nebula"></div>
+<div id="app">
+  <section class="screen" id="s-reg"></section>
+  <section class="screen" id="s-home"></section>
+  <section class="screen" id="s-map"></section>
+  <section class="screen" id="s-ach"></section>
+  <section class="screen" id="s-how"></section>
+  <section class="screen" id="s-game"></section>
+  <section class="screen" id="s-res"></section>
+  <div class="ov" id="ov-q"></div>
+  <div class="ov" id="ov-pause"></div>
+  <div class="ov" id="ov-over"></div>
+  <div class="ov" id="ov-av"></div>
+</div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<script>
+{
+/* =========================================================
+   GEMVA SCIENCE BLOCK MASTER — FASA 1 (Tahap Mudah, Tahun 1)
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const ROOT = document.documentElement;
+const SKEY = 'gemva_sbm_v1';
+
+/* ---------- BANK SOALAN (100 soalan, KSSR Sains Tahun 1) ----------
+   Format: { id, level, topik, soalan, pilihan:{A,B,C,D}, jawapan, penerangan, emoji } */
+const QB = [];
+const Q = (id, level, topik, soalan, p, jawapan, penerangan, emoji) =>
+  QB.push({ id, level, topik, soalan, pilihan: { A: p[0], B: p[1], C: p[2], D: p[3] }, jawapan, penerangan, emoji });
+const T1='Deria Manusia',T2='Bahagian Badan Haiwan',T3='Makanan Haiwan',T4='Bahagian Tumbuhan',T5='Keperluan Tumbuhan',T6='Jenis Bahan',T7='Sifat Bahan',T8='Cahaya & Bayang-bayang',T9='Air & Cuaca';
+
+// Level 1: Deria Manusia
+Q(1,1,T1,'Organ manakah yang digunakan untuk menghidu bau?',['Mata','Hidung','Telinga','Lidah'],'B','Kita menghidu bau dengan menggunakan hidung.','👃');
+Q(2,1,T1,'Kita melihat benda di sekeliling dengan menggunakan...',['Telinga','Kulit','Mata','Hidung'],'C','Mata ialah organ deria untuk melihat.','👀');
+Q(3,1,T1,'Organ deria manakah yang digunakan untuk mendengar bunyi?',['Telinga','Lidah','Mata','Kulit'],'A','Telinga membantu kita mendengar bunyi.','👂');
+Q(4,1,T1,'Lidah digunakan untuk...',['Melihat','Mendengar','Menghidu','Merasa'],'D','Lidah membantu kita merasa makanan seperti manis dan masin.','👅');
+Q(5,1,T1,'Kulit membantu kita merasa sesuatu itu...',['Berwarna merah','Panas atau sejuk','Berbunyi kuat','Berbau wangi'],'B','Kulit ialah organ deria sentuh. Ia dapat merasa panas dan sejuk.','🖐️');
+Q(6,1,T1,'Berapakah bilangan deria yang ada pada manusia?',['3','4','5','6'],'C','Manusia ada 5 deria: lihat, dengar, bau, rasa dan sentuh.','✋');
+Q(7,1,T1,'Ali mendengar kicauan burung. Deria apakah yang Ali gunakan?',['Deria sentuh','Deria dengar','Deria rasa','Deria bau'],'B','Kicauan burung ialah bunyi, jadi Ali menggunakan deria dengar.','🐦');
+Q(8,1,T1,'Apakah rasa gula?',['Masin','Masam','Manis','Pahit'],'C','Lidah kita merasa gula sebagai manis.','🍬');
+Q(9,1,T1,'Deria manakah yang membantu kita mengenal warna bunga?',['Deria lihat','Deria dengar','Deria rasa','Deria sentuh'],'A','Kita melihat warna menggunakan mata, iaitu deria lihat.','🌸');
+Q(10,1,T1,'Manakah cara yang betul untuk menjaga mata?',['Membaca dalam gelap','Melihat matahari secara terus','Membaca di tempat yang terang','Menggosok mata dengan tangan kotor'],'C','Membaca di tempat yang terang tidak memenatkan mata.','😎');
+// Level 2: Bahagian Badan Haiwan
+Q(11,2,T2,'Ikan menggunakan bahagian badan apakah untuk berenang?',['Sayap','Sirip','Paruh','Tanduk'],'B','Ikan menggerakkan sirip dan ekornya untuk berenang.','🐟');
+Q(12,2,T2,'Burung menggunakan ... untuk terbang.',['Sirip','Belalai','Sayap','Cangkerang'],'C','Burung mengepak sayapnya untuk terbang.','🕊️');
+Q(13,2,T2,'Haiwan manakah yang mempunyai belalai?',['Kuda','Gajah','Kucing','Ayam'],'B','Gajah menggunakan belalai untuk mengambil makanan dan minum.','🐘');
+Q(14,2,T2,'Kucing berjalan menggunakan...',['Kaki','Sayap','Sirip','Paruh'],'A','Kucing mempunyai empat kaki untuk berjalan.','🐈');
+Q(15,2,T2,'Haiwan manakah yang mempunyai cangkerang?',['Kucing','Ayam','Siput','Lembu'],'C','Siput mempunyai cangkerang keras untuk melindungi badannya.','🐌');
+Q(16,2,T2,'Haiwan manakah yang mempunyai paruh?',['Kambing','Ikan','Kucing','Itik'],'D','Itik ialah sejenis burung dan mempunyai paruh.','🦆');
+Q(17,2,T2,'Berapakah bilangan kaki seekor ayam?',['2','4','6','8'],'A','Ayam ialah sejenis burung, jadi ia mempunyai 2 kaki.','🐔');
+Q(18,2,T2,'Ikan bernafas di dalam air menggunakan...',['Hidung','Insang','Sayap','Ekor'],'B','Ikan bernafas di dalam air menggunakan insang.','🐠');
+Q(19,2,T2,'Haiwan manakah yang mempunyai tanduk?',['Ayam','Ikan','Arnab','Lembu'],'D','Lembu mempunyai sepasang tanduk di kepalanya.','🐄');
+Q(20,2,T2,'Badan burung diliputi oleh...',['Sisik','Bulu pelepah','Cangkerang','Kulit licin'],'B','Badan burung diliputi bulu pelepah yang membantunya terbang.','🪶');
+// Level 3: Makanan Haiwan
+Q(21,3,T3,'Manakah haiwan yang makan tumbuhan sahaja?',['Harimau','Lembu','Singa','Buaya'],'B','Lembu ialah herbivor. Ia makan tumbuhan sahaja seperti rumput.','🐄');
+Q(22,3,T3,'Haiwan yang makan daging sahaja dipanggil...',['Herbivor','Omnivor','Karnivor','Haiwan peliharaan'],'C','Karnivor ialah haiwan yang makan daging sahaja.','🥩');
+Q(23,3,T3,'Haiwan yang makan tumbuhan dan daging dipanggil...',['Omnivor','Herbivor','Karnivor','Haiwan liar'],'A','Omnivor makan tumbuhan dan juga haiwan lain.','🍽️');
+Q(24,3,T3,'Harimau ialah haiwan...',['Herbivor','Karnivor','Omnivor','Pemakan rumput'],'B','Harimau makan daging sahaja, jadi ia karnivor.','🐯');
+Q(25,3,T3,'Apakah makanan yang sesuai untuk arnab?',['Daging','Ikan','Tulang','Lobak merah'],'D','Arnab ialah herbivor dan suka makan sayur seperti lobak merah.','🐰');
+Q(26,3,T3,'Manakah haiwan karnivor?',['Kambing','Kuda','Singa','Arnab'],'C','Singa makan daging haiwan lain, jadi ia karnivor.','🦁');
+Q(27,3,T3,'Ayam ialah omnivor kerana ia makan...',['Bijirin dan cacing','Rumput sahaja','Daging sahaja','Batu dan pasir'],'A','Ayam makan bijirin (tumbuhan) dan cacing (haiwan).','🐔');
+Q(28,3,T3,'Kambing ialah haiwan...',['Karnivor','Herbivor','Omnivor','Pemangsa'],'B','Kambing makan daun dan rumput, jadi ia herbivor.','🐐');
+Q(29,3,T3,'Manakah haiwan omnivor?',['Lembu','Harimau','Zirafah','Beruang'],'D','Beruang makan buah, madu dan ikan, jadi ia omnivor.','🐻');
+Q(30,3,T3,'Apakah makanan utama lembu?',['Ikan','Rumput','Daging','Serangga'],'B','Lembu ialah herbivor dan makanan utamanya ialah rumput.','🌿');
+// Level 4: Bahagian Tumbuhan
+Q(31,4,T4,'Bahagian tumbuhan yang menyerap air dari tanah ialah...',['Daun','Bunga','Akar','Buah'],'C','Akar berada di dalam tanah dan menyerap air.','🌱');
+Q(32,4,T4,'Bahagian tumbuhan yang biasanya berwarna hijau dan nipis ialah...',['Daun','Akar','Buah','Biji benih'],'A','Kebanyakan daun berwarna hijau dan nipis.','🍃');
+Q(33,4,T4,'Bahagian tumbuhan yang menyokong tumbuhan supaya tegak ialah...',['Bunga','Batang','Daun','Buah'],'B','Batang menyokong tumbuhan supaya dapat berdiri tegak.','🌳');
+Q(34,4,T4,'Bahagian tumbuhan yang berwarna-warni dan menarik rama-rama ialah...',['Akar','Batang','Bunga','Daun'],'C','Bunga yang berwarna-warni menarik serangga seperti rama-rama.','🌺');
+Q(35,4,T4,'Epal dan mangga ialah bahagian tumbuhan yang dipanggil...',['Akar','Batang','Daun','Buah'],'D','Epal dan mangga ialah buah.','🍎');
+Q(36,4,T4,'Biji benih biasanya terdapat di dalam...',['Buah','Akar','Daun','Batang'],'A','Biji benih biasanya ada di dalam buah, contohnya tembikai.','🍉');
+Q(37,4,T4,'Lobak merah yang kita makan ialah bahagian...',['Daun','Akar','Bunga','Buah'],'B','Lobak merah ialah akar yang tumbuh di dalam tanah.','🥕');
+Q(38,4,T4,'Bayam dan sawi yang kita makan ialah bahagian...',['Akar','Buah','Daun','Bunga'],'C','Kita makan daun bayam dan sawi.','🥬');
+Q(39,4,T4,'Tebu yang manis ialah bahagian...',['Batang','Daun','Akar','Bunga'],'A','Air tebu diperah daripada batang tebu.','🎋');
+Q(40,4,T4,'Bahagian tumbuhan manakah yang akan menjadi buah?',['Akar','Daun','Batang','Bunga'],'D','Bunga akan berubah menjadi buah.','🌼');
+// Level 5: Keperluan Tumbuhan
+Q(41,5,T5,'Apakah yang diperlukan oleh tumbuhan untuk hidup?',['Gula-gula','Air','Plastik','Minyak'],'B','Tumbuhan memerlukan air untuk hidup.','💧');
+Q(42,5,T5,'Tumbuhan memerlukan cahaya daripada...',['Bulan','Bintang','Matahari','Pelangi'],'C','Cahaya matahari penting untuk tumbuhan hidup dan membesar.','☀️');
+Q(43,5,T5,'Apakah yang akan berlaku jika pokok bunga tidak disiram air?',['Pokok menjadi layu','Pokok berbuah lebat','Pokok tumbuh tinggi','Pokok berbunga banyak'],'A','Tanpa air, tumbuhan akan layu dan boleh mati.','🥀');
+Q(44,5,T5,'Anak pokok disimpan di dalam almari gelap selama seminggu. Apakah akan berlaku?',['Tumbuh subur','Daun menjadi kuning dan lemah','Berbunga banyak','Berbuah lebat'],'B','Tanpa cahaya matahari, tumbuhan menjadi kuning, lemah dan layu.','🌑');
+Q(45,5,T5,'Apakah tiga keperluan asas tumbuhan?',['Gula, garam, minyak','Susu, roti, jus','Air, udara, cahaya matahari','Batu, kaca, plastik'],'C','Tumbuhan memerlukan air, udara dan cahaya matahari.','🌿');
+Q(46,5,T5,'Pokok di dalam balang yang ditutup rapat tanpa udara akan...',['Membesar cepat','Berbunga','Berubah warna biru','Layu dan mati'],'D','Tumbuhan memerlukan udara untuk hidup.','🫙');
+Q(47,5,T5,'Di manakah tempat terbaik untuk meletakkan pasu bunga?',['Tempat yang terang','Dalam almari gelap','Bawah katil','Dalam peti sejuk'],'A','Tempat yang terang memberi cahaya matahari kepada tumbuhan.','🪴');
+Q(48,5,T5,'Mengapakah kita perlu menyiram pokok?',['Supaya pokok berkilat','Supaya pokok mendapat air untuk hidup','Supaya pokok berbunyi','Supaya pokok bergerak'],'B','Pokok memerlukan air untuk hidup dan membesar.','🚿');
+Q(49,5,T5,'Pucuk tumbuhan akan tumbuh ke arah...',['Kegelapan','Bunyi','Cahaya','Angin'],'C','Tumbuhan tumbuh ke arah cahaya kerana ia memerlukan cahaya.','🌻');
+Q(50,5,T5,'Seperti manusia, tumbuhan juga memerlukan ... untuk hidup.',['Udara','Mainan','Kasut','Televisyen'],'A','Manusia, haiwan dan tumbuhan semuanya memerlukan udara.','🌬️');
+// Level 6: Jenis Bahan
+Q(51,6,T6,'Bahan manakah yang datang daripada pokok?',['Kaca','Logam','Kayu','Plastik'],'C','Kayu diperoleh daripada batang pokok.','🪵');
+Q(52,6,T6,'Cermin tingkap yang jernih diperbuat daripada...',['Kain','Kaca','Kayu','Getah'],'B','Tingkap diperbuat daripada kaca supaya kita boleh melihat ke luar.','🪟');
+Q(53,6,T6,'Sudu besi diperbuat daripada...',['Logam','Kain','Kayu','Kaca'],'A','Besi ialah sejenis logam.','🥄');
+Q(54,6,T6,'Baju kita diperbuat daripada...',['Kaca','Logam','Plastik','Kain'],'D','Baju diperbuat daripada kain yang lembut.','👕');
+Q(55,6,T6,'Botol air mineral diperbuat daripada...',['Kayu','Plastik','Kain','Logam'],'B','Botol air mineral diperbuat daripada plastik yang ringan.','🧴');
+Q(56,6,T6,'Paku diperbuat daripada...',['Kain','Kaca','Logam','Plastik'],'C','Paku diperbuat daripada logam yang keras.','🔩');
+Q(57,6,T6,'Tuala mandi diperbuat daripada...',['Kain','Kaca','Logam','Kayu'],'A','Tuala diperbuat daripada kain yang boleh menyerap air.','🛁');
+Q(58,6,T6,'Objek manakah yang diperbuat daripada kaca?',['Bantal','Cermin muka','Pensel','Stokin'],'B','Cermin muka diperbuat daripada kaca.','🪞');
+Q(59,6,T6,'Objek manakah yang diperbuat daripada kayu?',['Tin minuman','Botol kaca','Stokin','Pensel'],'D','Batang pensel biasanya diperbuat daripada kayu.','✏️');
+Q(60,6,T6,'Tin minuman diperbuat daripada...',['Kayu','Kain','Logam','Kaca'],'C','Tin minuman diperbuat daripada logam.','🥫');
+// Level 7: Sifat Bahan
+Q(61,7,T7,'Batu ialah bahan yang...',['Keras','Lembut','Boleh dilipat','Lutsinar'],'A','Batu ialah bahan yang sangat keras.','🪨');
+Q(62,7,T7,'Bagaimanakah rasa bantal apabila disentuh?',['Keras','Lembut','Tajam','Kasar'],'B','Bantal lembut dan selesa untuk tidur.','🛏️');
+Q(63,7,T7,'Objek manakah yang terapung di atas air?',['Paku','Batu','Bola ping pong','Syiling'],'C','Bola ping pong ringan dan berisi udara, jadi ia terapung.','🏓');
+Q(64,7,T7,'Objek manakah yang tenggelam di dalam air?',['Bulu ayam','Daun kering','Bola ping pong','Batu'],'D','Batu berat, jadi ia tenggelam di dalam air.','🌊');
+Q(65,7,T7,'Kain tuala dapat ... air.',['Menyerap','Memantulkan','Membakar','Membekukan'],'A','Kain tuala menyerap air, sebab itu ia digunakan untuk mengelap badan.','🧽');
+Q(66,7,T7,'Kita boleh melihat ke luar melalui kaca tingkap kerana kaca...',['Berwarna gelap','Lutsinar','Lembut','Berbau'],'B','Kaca lutsinar membenarkan cahaya melaluinya.','🔍');
+Q(67,7,T7,'Kapas terasa...',['Keras','Tajam','Lembut','Berat'],'C','Kapas sangat lembut dan ringan.','☁️');
+Q(68,7,T7,'Bahan manakah yang keras?',['Kapas','Span','Bulu','Besi'],'D','Besi ialah logam yang keras.','🔨');
+Q(69,7,T7,'Payung diperbuat daripada bahan kalis air supaya...',['Payung cantik','Kita tidak basah','Payung berat','Payung berbunyi'],'B','Bahan kalis air tidak membenarkan air masuk, jadi kita tidak basah.','☂️');
+Q(70,7,T7,'Bahan manakah yang mudah pecah?',['Kaca','Kain','Getah','Span'],'A','Kaca mudah pecah, jadi kita perlu berhati-hati.','🥂');
+// Level 8: Cahaya & Bayang-bayang
+Q(71,8,T8,'Apakah sumber cahaya semula jadi yang paling utama?',['Lampu','Lilin','Matahari','Lampu suluh'],'C','Matahari ialah sumber cahaya semula jadi yang paling utama.','☀️');
+Q(72,8,T8,'Bayang-bayang terbentuk apabila cahaya...',['Dihalang oleh objek','Bertukar warna','Menjadi air','Berbunyi'],'A','Objek yang menghalang cahaya akan membentuk bayang-bayang.','🌓');
+Q(73,8,T8,'Manakah satu sumber cahaya?',['Cermin','Bulan','Buku','Lampu suluh'],'D','Lampu suluh mengeluarkan cahaya sendiri. Bulan dan cermin hanya memantulkan cahaya.','🔦');
+Q(74,8,T8,'Bayang-bayang kita paling jelas kelihatan pada...',['Malam gelap tanpa lampu','Hari yang cerah','Bilik yang gelap','Hari mendung'],'B','Cahaya matahari yang terang menghasilkan bayang-bayang yang jelas.','🌞');
+Q(75,8,T8,'Lampu suluh disuluh dari hadapan kamu. Di manakah bayang-bayang kamu?',['Di hadapan kamu','Di atas kepala','Di belakang kamu','Tiada bayang-bayang'],'C','Bayang-bayang terbentuk di sebelah yang bertentangan dengan sumber cahaya.','🧍');
+Q(76,8,T8,'Apakah yang berlaku jika tangan didekatkan kepada lampu suluh?',['Bayang-bayang menjadi lebih besar','Bayang-bayang hilang','Bayang-bayang menjadi berwarna','Bayang-bayang menjadi kecil'],'A','Semakin dekat objek dengan sumber cahaya, semakin besar bayang-bayangnya.','🖐️');
+Q(77,8,T8,'Bulan kelihatan bercahaya pada waktu malam kerana...',['Ada lampu di bulan','Bulan terbakar','Bulan memantulkan cahaya matahari','Bulan diperbuat daripada kaca'],'C','Bulan tidak mengeluarkan cahaya sendiri. Ia memantulkan cahaya matahari.','🌙');
+Q(78,8,T8,'Objek manakah yang menghalang cahaya dan membentuk bayang-bayang?',['Kaca jernih','Udara','Air jernih','Papan kayu'],'D','Papan kayu tidak membenarkan cahaya melaluinya, jadi ia membentuk bayang-bayang.','🚪');
+Q(79,8,T8,'Kita boleh melihat objek di dalam bilik jika...',['Ada cahaya','Mata ditutup','Ada bunyi','Ada angin'],'A','Kita memerlukan cahaya untuk melihat.','💡');
+Q(80,8,T8,'Apakah warna bayang-bayang?',['Merah','Gelap','Pelangi','Putih bersinar'],'B','Bayang-bayang berwarna gelap kerana cahaya dihalang.','👤');
+// Level 9: Air & Cuaca
+Q(81,9,T9,'Manakah sumber air semula jadi?',['Paip','Botol','Sungai','Cawan'],'C','Sungai ialah sumber air semula jadi.','🏞️');
+Q(82,9,T9,'Hujan turun dari...',['Awan','Matahari','Bulan','Bintang'],'A','Titisan air di dalam awan turun sebagai hujan.','🌧️');
+Q(83,9,T9,'Apakah yang perlu kita bawa pada hari hujan?',['Cermin mata hitam','Kipas','Aiskrim','Payung'],'D','Payung melindungi kita daripada basah.','☔');
+Q(84,9,T9,'Pada hari yang sangat panas, kita perlu...',['Minum banyak air','Memakai baju tebal','Berjemur lama','Berhenti minum'],'A','Minum banyak air supaya badan tidak kekurangan air.','🥤');
+Q(85,9,T9,'Bagaimanakah rasa air laut?',['Manis','Masin','Pahit','Masam'],'B','Air laut rasanya masin kerana ada garam.','🌊');
+Q(86,9,T9,'Pada hari panas, langit kelihatan...',['Gelap dan berawan','Ada kilat','Cerah dan biru','Hujan lebat'],'C','Pada hari panas, langit cerah dan matahari bersinar terik.','🌤️');
+Q(87,9,T9,'Apakah yang sering berlaku sebelum hujan turun?',['Langit menjadi gelap dan berawan','Matahari bersinar terik','Langit menjadi biru cerah','Bintang muncul'],'A','Awan gelap selalunya tanda hujan akan turun.','🌥️');
+Q(88,9,T9,'Selepas hujan, kadang-kadang kita dapat melihat...',['Salji','Pelangi','Gerhana','Bintang jatuh'],'B','Pelangi muncul apabila cahaya matahari melalui titisan air.','🌈');
+Q(89,9,T9,'Pakaian basah paling cepat kering pada hari...',['Hujan','Mendung','Ribut','Panas'],'D','Panas matahari mengeringkan pakaian dengan cepat.','👚');
+Q(90,9,T9,'Manakah cara untuk menjimatkan air?',['Biarkan paip terbuka','Bermain air paip','Tutup paip selepas digunakan','Mandi terlalu lama'],'C','Tutup paip selepas digunakan supaya air tidak membazir.','🚰');
+// Level 10: Ujian Akhir Tahun 1 (soalan tambahan, dicampur dengan semua topik 1-9)
+Q(91,10,T1,'Apabila kita menyentuh kertas pasir, kita merasa ia kasar dengan menggunakan...',['Kulit','Telinga','Hidung','Lidah'],'A','Kulit ialah organ deria sentuh.','🖐️');
+Q(92,10,T2,'Itik mempunyai kaki berselaput untuk...',['Terbang','Memanjat','Berenang','Menggali'],'C','Kaki berselaput membantu itik berenang di dalam air.','🦆');
+Q(93,10,T3,'Ulat beluncas makan daun sahaja. Ulat beluncas ialah...',['Karnivor','Herbivor','Omnivor','Pemangsa'],'B','Haiwan yang makan tumbuhan sahaja ialah herbivor.','🐛');
+Q(94,10,T4,'Akar membantu tumbuhan untuk...',['Mencengkam tanah dan menyerap air','Menarik rama-rama','Menghasilkan buah','Terbang'],'A','Akar mencengkam tanah dan menyerap air.','🌱');
+Q(95,10,T5,'Ahmad menanam biji benih kacang. Apakah yang perlu dia beri setiap hari?',['Gula','Air','Susu','Garam'],'B','Biji benih memerlukan air untuk bercambah dan membesar.','🫘');
+Q(96,10,T6,'Kunci pintu biasanya diperbuat daripada...',['Kain','Kertas','Logam','Kapas'],'C','Kunci diperbuat daripada logam supaya kuat.','🔑');
+Q(97,10,T7,'Itik getah mainan diletakkan di dalam air. Apakah akan berlaku?',['Tenggelam','Cair','Pecah','Terapung'],'D','Itik getah ringan dan berisi udara, jadi ia terapung.','🐤');
+Q(98,10,T8,'Lilin yang sedang menyala ialah...',['Sumber cahaya','Bayang-bayang','Sumber air','Cermin'],'A','Lilin yang menyala mengeluarkan cahaya, jadi ia sumber cahaya.','🕯️');
+Q(99,10,T9,'Air hujan yang ditadah boleh digunakan untuk...',['Dibuang begitu sahaja','Menyiram pokok','Dibiarkan membazir','Dibaling ke kawan'],'B','Air hujan boleh digunakan semula untuk menyiram pokok.','🪴');
+Q(100,10,T1,'Mata, telinga, hidung, lidah dan kulit dipanggil...',['Organ pernafasan','Bahan','Haiwan','Organ deria'],'D','Kelima-lima organ ini ialah organ deria.','🧒');
+// FASA 2 AKAN DISAMBUNG DI SINI (soalan Level 11-30)
+
+/* ---------- DATA LEVEL ---------- */
+const LV = [
+  {t:'Deria Manusia',e:'👀',c:'#00E5FF'},
+  {t:'Bahagian Badan Haiwan',e:'🐦',c:'#FF2E93'},
+  {t:'Makanan Haiwan',e:'🦁',c:'#FFD600'},
+  {t:'Bahagian Tumbuhan',e:'🌱',c:'#00E676'},
+  {t:'Keperluan Tumbuhan',e:'☀️',c:'#FF6D00'},
+  {t:'Jenis Bahan',e:'🪵',c:'#7C4DFF'},
+  {t:'Sifat Bahan',e:'🪨',c:'#18FFFF'},
+  {t:'Cahaya & Bayang-bayang',e:'🔦',c:'#FFAB00'},
+  {t:'Air & Cuaca',e:'🌧️',c:'#40C4FF'},
+  {t:'Ujian Akhir Tahun 1',e:'🏆',c:'#FF4081'}
+  // FASA 2 AKAN DISAMBUNG DI SINI (Level 11-30)
+];
+const MAXLV = LV.length;
+const target = n => 400 + n * 25;
+
+const AVATARS = [
+  {id:'a1',e:'👩‍🔬',n:'Dr. Aina'},{id:'a2',e:'👨‍🔬',n:'Dr. Adam'},{id:'a3',e:'👩‍🚀',n:'Kapten Sara'},
+  {id:'a4',e:'👨‍🚀',n:'Kapten Hakim'},{id:'a5',e:'🤖',n:'Robo Sains'},{id:'a6',e:'👽',n:'Zizi Alien'},
+  {id:'r10',e:'🦉',n:'Prof. Burung Hantu',req:10}
+];
+const THEMES = {
+  neon:{n:'Neon Makmal',c:['#00E5FF','#FF2E93','#FFD600','#00E676','#FF6D00','#7C4DFF']},
+  galaksi:{n:'Galaksi Emas',c:['#FFC94D','#B388FF','#64FFDA','#FF80AB','#82B1FF','#FFAB40'],req:10}
+};
+const BADGES = [
+  {id:'first',e:'🚀',n:'Langkah Pertama',d:'Tamatkan Level 1'},
+  {id:'lines10',e:'💥',n:'Pemecah Baris',d:'Pecahkan 10 baris atau lajur'},
+  {id:'star3',e:'🌟',n:'Bintang Sempurna',d:'Dapat 3 bintang dalam satu level'},
+  {id:'combo',e:'🔥',n:'Raja Combo',d:'Pecahkan baris berturut-turut (combo)'},
+  {id:'correct25',e:'🧠',n:'Otak Sains',d:'Jawab 25 soalan dengan betul'},
+  {id:'tahun1',e:'🏅',n:'Saintis Tahun 1',d:'Tamatkan Level 10'}
+];
+const SHAPES = [
+  [[0,0]],
+  [[0,0],[0,1]],[[0,0],[1,0]],
+  [[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],
+  [[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[1,1]],[[0,1],[1,0],[1,1]],
+  [[0,0],[0,1],[1,0],[1,1]],
+  [[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]],
+  [[0,0],[0,1],[0,2],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,1],[0,2],[1,0],[1,1]]
+];
+const OPTC = ['#00A8CC','#E91E7A','#E39400','#7C4DFF'];
+
+/* ---------- SIMPANAN ---------- */
+const DEF = () => ({profile:null,avatar:'a1',coins:0,levels:{},avatars:['a1','a2','a3','a4','a5','a6'],themes:['neon'],theme:'neon',badges:[],rewards:[],sound:true,stats:{lines:0,correct:0,maxCombo:0,games:0}});
+let S = DEF();
+try { const raw = JSON.parse(localStorage.getItem(SKEY)); if (raw) { S = Object.assign(DEF(), raw); S.stats = Object.assign(DEF().stats, raw.stats || {}); } } catch (e) {}
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const totalStars = () => Object.values(S.levels).reduce((a, l) => a + (l.stars || 0), 0);
+const isDone = n => !!(S.levels[n] && S.levels[n].done);
+const isOpen = n => n === 1 || isDone(n - 1);
+const av = id => AVATARS.find(a => a.id === id) || AVATARS[0];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const doneCount = () => { let c = 0; for (let i = 1; i <= MAXLV; i++) if (isDone(i)) c++; return c; };
+
+/* ---------- BUNYI (Web Audio API) ---------- */
+let AC = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(f, d, type, vol, t0, slide) {
+  if (!S.sound) return; const a = ac(); if (!a) return;
+  const t = a.currentTime + (t0 || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+}
+function noise(d, vol, fq) {
+  if (!S.sound) return; const a = ac(); if (!a) return;
+  const len = Math.floor(a.sampleRate * d), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  f.type = 'bandpass'; f.frequency.value = fq || 1500; g.gain.value = vol || 0.3;
+  src.buffer = buf; src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+}
+const SFX = {
+  click(){ tone(700,.07,'triangle',.12); },
+  place(){ tone(240,.12,'square',.07,0,120); },
+  pop(){ noise(.2,.4,1800); tone(950,.16,'sine',.25,0,180); tone(1400,.1,'triangle',.12,.05); },
+  yay(){ [523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.18,i*.08)); },
+  wrong(){ tone(210,.25,'sawtooth',.1,0,120); tone(150,.32,'sawtooth',.09,.16,90); },
+  tick(){ tone(1250,.05,'square',.05); },
+  drop(){ [0,1,2].forEach(i=>tone(420+i*90,.1,'sine',.1,i*.11,200+i*60)); },
+  win(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.26,'triangle',.18,i*.12)); },
+  over(){ [392,330,262,196].forEach((f,i)=>tone(f,.32,'triangle',.16,i*.18)); }
+};
+
+/* ---------- LATAR BINTANG ---------- */
+const bg = $('#bg'), bgc = bg.getContext('2d'), fx = $('#fx'), fc = fx.getContext('2d');
+let STARS = [];
+function sizeC() {
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  [bg, fx].forEach(c => { c.width = innerWidth * d; c.height = innerHeight * d; c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); });
+  STARS = Array.from({length: Math.min(160, Math.floor(innerWidth * innerHeight / 5000))}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.6 + .3, p: Math.random() * 6.28, s: Math.random() * .03 + .01}));
+}
+let shoot = null, lastBg = 0;
+function bgLoop(t) {
+  if (t - lastBg > 33) {
+    lastBg = t; bgc.clearRect(0, 0, innerWidth, innerHeight);
+    for (const s of STARS) { s.p += s.s * 2; bgc.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p)); bgc.fillStyle = '#fff'; bgc.beginPath(); bgc.arc(s.x, s.y, s.r, 0, 6.283); bgc.fill(); }
+    if (!shoot && Math.random() < .006) shoot = {x: Math.random() * innerWidth, y: Math.random() * innerHeight * .4, l: 0};
+    if (shoot) {
+      shoot.l += 1; const len = 70, x = shoot.x + shoot.l * 9, y = shoot.y + shoot.l * 4;
+      const g = bgc.createLinearGradient(x, y, x - len, y - len * .45); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      bgc.globalAlpha = 1; bgc.strokeStyle = g; bgc.lineWidth = 2; bgc.beginPath(); bgc.moveTo(x, y); bgc.lineTo(x - len, y - len * .45); bgc.stroke();
+      if (shoot.l > 40) shoot = null;
+    }
+    bgc.globalAlpha = 1;
+  }
+  requestAnimationFrame(bgLoop);
+}
+
+/* ---------- PARTIKEL ---------- */
+let P = [], fxOn = false;
+function addP(p) { P.push(p); if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); } }
+function drawStar(c, r) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .45 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); }
+function fxLoop() {
+  fc.clearRect(0, 0, innerWidth, innerHeight);
+  P = P.filter(p => p.life > 0);
+  for (const p of P) {
+    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.rot += p.vr; p.life--;
+    fc.save(); fc.globalAlpha = Math.min(1, p.life / 25); fc.translate(p.x, p.y); fc.rotate(p.rot); fc.fillStyle = p.c;
+    if (p.star) { fc.shadowColor = p.c; fc.shadowBlur = 10; drawStar(fc, p.s); } else fc.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+    fc.restore();
+  }
+  if (P.length) requestAnimationFrame(fxLoop); else { fxOn = false; fc.clearRect(0, 0, innerWidth, innerHeight); }
+}
+const CONF = ['#00E5FF','#FF2E93','#FFD600','#00E676','#FF6D00','#7C4DFF','#FFFFFF'];
+function confetti(x, y, n) { for (let i = 0; i < (n || 70); i++) { const a = Math.random() * 6.283, v = Math.random() * 9 + 3; addP({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, g: .25, s: Math.random() * 8 + 6, c: CONF[i % CONF.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 70 + Math.random() * 40}); } }
+function burst(x, y, c) { for (let i = 0; i < 6; i++) { const a = Math.random() * 6.283, v = Math.random() * 5 + 2; addP({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, g: .12, s: Math.random() * 5 + 5, c: i % 2 ? '#FFFFFF' : c, rot: 0, vr: .15, life: 45 + Math.random() * 20, star: true}); } }
+function confettiRain() { let k = 0; const iv = setInterval(() => { for (let i = 0; i < 6; i++) addP({x: Math.random() * innerWidth, y: -20, vx: (Math.random() - .5) * 2, vy: Math.random() * 3 + 2, g: .06, s: Math.random() * 9 + 6, c: CONF[(k + i) % CONF.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 200}); if (++k > 45) clearInterval(iv); }, 60); }
+
+/* ---------- UI UTIL ---------- */
+let toastT = 0;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
+function shakeApp() { const a = $('#app'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); setTimeout(() => a.classList.remove('shake'), 450); }
+function openOv(id) { $('#' + id).classList.add('on'); }
+function closeOv(id) { $('#' + id).classList.remove('on'); }
+function closeAllOv() { document.querySelectorAll('.ov').forEach(o => o.classList.remove('on')); }
+function floatText(txt, x, y, cls) { const d = document.createElement('div'); d.className = 'floattxt ' + (cls || ''); d.textContent = txt; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1150); }
+let curScreen = '';
+function show(id) { curScreen = id; document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); if (RENDER[id]) RENDER[id](); $('#' + id).scrollTop = 0; }
+
+const logoHTML = sm => `<div class="logo ${sm ? 'sm' : ''}"><div class="orbit"><div class="planet"></div><div class="ring"></div></div><div class="rocket">🚀</div><h1 class="title gname">GEMVA</h1><div class="gsub">SCIENCE BLOCK MASTER</div><div class="tag">“Jawab, Susun, Pecahkan, Terokai Sains!”</div></div>`;
+const backHTML = (t, to) => `<div class="back"><button class="ib" data-act="${to || 'home'}" aria-label="Kembali">⬅</button><h2 class="title">${t}</h2></div>`;
+function avatarGrid(sel, act) {
+  return AVATARS.map(a => { const un = S.avatars.includes(a.id); return `<button class="avb ${a.id === sel ? 'on' : ''} ${un ? '' : 'lock'}" data-act="${act}" data-v="${a.id}"><span class="ae">${un ? a.e : '🔒'}</span><span>${un ? a.n : 'Tamat Level ' + a.req}</span></button>`; }).join('');
+}
+
+/* ---------- SKRIN ---------- */
+const RENDER = {};
+let tmpAv = 'a1', tmpTahun = '1';
+
+RENDER['s-reg'] = () => {
+  const p = S.profile || {nama: '', kelas: '', tahun: '1'};
+  tmpAv = S.avatar; tmpTahun = String(p.tahun || '1');
+  $('#s-reg').innerHTML = `<div class="wrap">${logoHTML(true)}
+  <div class="glass pad" style="margin-top:14px">
+    <h2 class="title h2">${S.profile ? 'Kemas Kini Profil' : 'Daftar Saintis Muda'}</h2>
+    <label class="lbl" for="fNama">Nama</label><input id="fNama" class="inp" maxlength="20" value="${esc(p.nama)}" placeholder="Contoh: Aisyah" autocomplete="off">
+    <label class="lbl" for="fKelas">Kelas</label><input id="fKelas" class="inp" maxlength="16" value="${esc(p.kelas)}" placeholder="Contoh: 1 Bestari" autocomplete="off">
+    <label class="lbl">Tahun</label><div class="seg" id="segT">${['1','2','3'].map(t => `<button class="segb ${tmpTahun === t ? 'on' : ''}" data-act="tahun" data-v="${t}">Tahun ${t}</button>`).join('')}</div>
+    <label class="lbl">Pilih Avatar Saintis</label><div class="avgrid" id="regAv">${avatarGrid(tmpAv, 'pickAv')}</div>
+    <p id="fErr" class="err"></p>
+    <button class="btn b-play full" data-act="register">🚀 MULA!</button>
+    ${S.profile ? '<button class="btn full" style="--bc:#5C6BC0;margin-top:14px" data-act="home">BATAL</button>' : ''}
+  </div></div>`;
+};
+
+RENDER['s-home'] = () => {
+  const p = S.profile, a = av(S.avatar), dc = doneCount(), pct = dc / MAXLV * 100;
+  $('#s-home').innerHTML = `<div class="wrap">${logoHTML(false)}
+  <div class="glass prof">
+    <button class="avatar" data-act="avatar" aria-label="Tukar avatar">${a.e}<span class="ed">✏️</span></button>
+    <div style="flex:1">
+      <div class="pname">${esc(p.nama)}</div>
+      <div class="pclass">${esc(p.kelas)} • Tahun ${esc(p.tahun)}</div>
+      <div class="chips"><span class="chip">⭐ ${totalStars()}</span><span class="chip">🪙 ${S.coins}</span><span class="chip">🏅 ${S.badges.length}</span></div>
+      <button class="linkb" data-act="editProfile">Tukar profil</button>
+    </div>
+  </div>
+  <button class="btn b-play full" style="margin-top:18px" data-act="play">▶ PLAY GAME</button>
+  <div class="row2" style="margin-top:16px">
+    <button class="btn" style="--bc:#7C4DFF" data-act="map">🗺️ LEVEL MAP</button>
+    <button class="btn" style="--bc:#FF2E93" data-act="ach">🏆 MY ACHIEVEMENTS</button>
+    <button class="btn" style="--bc:#FF6D00" data-act="how">📖 HOW TO PLAY</button>
+    <button class="btn" style="--bc:${S.sound ? '#00B8D4' : '#607D8B'}" data-act="sound">${S.sound ? '🔊 SOUND: ON' : '🔇 SOUND: OFF'}</button>
+  </div>
+  <div class="glass journey">
+    <div class="jt"><span>🧑‍🚀 Perjalanan Saintis Muda</span><span>${dc}/${MAXLV} Level</span></div>
+    <div class="track"><div class="fill" style="width:${pct}%"></div>
+      ${Array.from({length: MAXLV}, (_, i) => `<span class="dot ${isDone(i + 1) ? 'on' : ''}" style="left:${(i + 1) / MAXLV * 100}%"></span>`).join('')}
+      <span class="rk" style="left:${Math.max(3, pct)}%">🚀</span><span class="goal">🪐</span></div>
+  </div>
+  <div class="foot">Fasa 1 • Tahap Mudah • Sains KSSR Tahun 1</div></div>`;
+};
+
+RENDER['s-map'] = () => {
+  const pos = ['l', 'c', 'r', 'c'];
+  const nodes = LV.map((L, i) => {
+    const n = i + 1, done = isDone(n), open = isOpen(n), st = done ? 'COMPLETED' : open ? 'UNLOCKED' : 'LOCKED', stars = (S.levels[n] || {}).stars || 0;
+    return `<button class="node ${pos[i % 4]} ${done ? 'done' : open ? 'open' : 'lock'}" data-act="lvl" data-v="${n}">
+      <div class="pl" style="--pc:${L.c}"><span>${open ? L.e : '🔒'}</span><b class="pn">${n}</b></div>
+      <div><div class="nt">Level ${n}</div><div class="ns">${L.t}</div><span class="nst ${st.toLowerCase()}">${st}</span>
+      <div class="nstars">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}">★</i>`).join('')}</div></div></button>`;
+  }).join('');
+  $('#s-map').innerHTML = `<div class="wrap">${backHTML('Peta Angkasa')}
+    <div class="tier" style="--tier:#00E676">🟢 TAHAP MUDAH • TAHUN 1 • Level 1-10</div>
+    <div class="path">${nodes}</div>
+    <!-- FASA 2 AKAN DISAMBUNG DI SINI: Tahap Sederhana (Tahun 2) & Tahap Sukar (Tahun 3) -->
+    <div class="soon" style="--tier:#FFAB00">🔒 TAHAP SEDERHANA • TAHUN 2 (Level 11-20)<br><small>Akan dibuka dalam Fasa 2</small></div>
+    <div class="soon" style="--tier:#FF1744">🔒 TAHAP SUKAR • TAHUN 3 (Level 21-30)<br><small>Akan dibuka dalam Fasa 2</small></div></div>`;
+};
+
+RENDER['s-ach'] = () => {
+  $('#s-ach').innerHTML = `<div class="wrap">${backHTML('Pencapaian Saya')}
+    <div class="stats4">
+      <div class="stat"><b>⭐ ${totalStars()}</b><small>Jumlah Bintang /30</small></div>
+      <div class="stat"><b>🪙 ${S.coins}</b><small>Syiling</small></div>
+      <div class="stat"><b>💥 ${S.stats.lines}</b><small>Baris Dipecahkan</small></div>
+      <div class="stat"><b>🧠 ${S.stats.correct}</b><small>Jawapan Betul</small></div>
+    </div>
+    <div class="sect">🏅 Lencana</div>
+    <div class="badges">${BADGES.map(b => { const g = S.badges.includes(b.id); return `<div class="badge ${g ? 'got' : 'no'}"><span class="be">${b.e}</span><div class="bn">${b.n}</div><div class="bd">${g ? '✅ Diperoleh' : b.d}</div></div>`; }).join('')}</div>
+    <div class="sect">🧑‍🔬 Koleksi Avatar <small style="font-size:13px;color:#BDEBFF">(tekan untuk guna)</small></div>
+    <div class="avgrid">${avatarGrid(S.avatar, 'setAv')}</div>
+    <div class="sect">🎨 Tema Blok</div>
+    <div class="themes">${Object.entries(THEMES).map(([k, t]) => { const un = S.themes.includes(k); return `<button class="thb ${S.theme === k ? 'on' : ''} ${un ? '' : 'lock'}" data-act="theme" data-v="${k}"><div class="mini">${t.c.slice(0, 4).map(c => `<span><i class="blk" style="--c:${c}"></i></span>`).join('')}</div>${un ? t.n : '🔒 Tamat Level ' + t.req}${S.theme === k ? ' ✅' : ''}</button>`; }).join('')}</div>
+    <div class="foot">Setiap 10 level: Avatar baru + Tema Blok baru + Lencana!</div></div>`;
+};
+
+RENDER['s-how'] = () => {
+  const steps = [
+    ['❓','Jawab Soalan Sains','Baca soalan dan pilih jawapan A, B, C atau D dalam masa 20 saat.'],
+    ['🧱','Dapat 3 Blok','Jawapan betul = 3 blok baru + 10 mata. Jawapan salah = hilang 1 nyawa ❤️.'],
+    ['👆','Seret & Letak','Seret blok ke dalam grid 6x6. Bayang blok akan tunjuk tempat ia akan diletakkan.'],
+    ['💥','Pecahkan Baris','Penuhkan satu baris atau lajur untuk memecahkannya dan dapat mata bonus!'],
+    ['🔥','Buat Combo','Pecahkan baris berturut-turut untuk combo +50 mata setiap kali.'],
+    ['⭐','Kumpul Bintang','Ada 5 soalan setiap level. Kumpul bintang dan syiling untuk buka level seterusnya.']
+  ];
+  $('#s-how').innerHTML = `<div class="wrap">${backHTML('Cara Bermain')}
+    ${steps.map(s => `<div class="glass step"><span class="se">${s[0]}</span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('')}
+    <div class="glass pad"><h3 class="title" style="font-size:22px;margin-bottom:8px">Jadual Markah</h3>
+    <table class="sk"><tr><td>1 petak blok</td><td>10 mata</td></tr><tr><td>Jawapan betul</td><td>10 mata</td></tr><tr><td>Pecah 1 baris</td><td>100 mata</td></tr><tr><td>Pecah 2 baris serentak</td><td>250 mata</td></tr><tr><td>Pecah 3 baris serentak</td><td>500 mata</td></tr><tr><td>Setiap combo</td><td>+50 mata</td></tr></table>
+    <p style="font-size:14px;color:#D1C4E9;line-height:1.5;margin:12px 0 0">⭐ Tamat level &nbsp;•&nbsp; ⭐⭐ Capai markah sasaran &nbsp;•&nbsp; ⭐⭐⭐ Ketepatan 90% ke atas<br>Permainan tamat jika nyawa habis atau tiada ruang untuk blok.</p></div>
+    <button class="btn b-play full" style="margin-top:16px" data-act="play">▶ JOM MAIN!</button></div>`;
+};
+
+/* ---------- PERMAINAN ---------- */
+let G = null, CELLS = [], D = null;
+const used = new Set();   // soalan yang sudah keluar dalam sesi ini
+
+function pickQs(n) {
+  const pool = n === 10 ? QB : QB.filter(q => q.level === n);
+  let avail = pool.filter(q => !used.has(q.id));
+  if (avail.length < 5) { pool.forEach(q => used.delete(q.id)); avail = pool.slice(); }
+  avail = shuffle(avail);
+  let pick = [];
+  if (n === 10) {   // campur topik berbeza
+    const tops = new Set();
+    for (const q of avail) { if (pick.length < 5 && !tops.has(q.topik)) { pick.push(q); tops.add(q.topik); } }
+  }
+  for (const q of avail) if (pick.length < 5 && !pick.includes(q)) pick.push(q);
+  pick.forEach(q => used.add(q.id));
+  return pick;
+}
+const dims = p => ({rows: Math.max(...p.cells.map(c => c[0])) + 1, cols: Math.max(...p.cells.map(c => c[1])) + 1});
+const canPlace = (b, p, r, c) => p.cells.every(([dr, dc]) => { const rr = r + dr, cc = c + dc; return rr >= 0 && rr < 6 && cc >= 0 && cc < 6 && !b[rr * 6 + cc]; });
+const anyFit = (b, p) => { for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (canPlace(b, p, r, c)) return true; return false; };
+function makePiece(shape) { const cols = THEMES[S.theme].c; return {cells: shape || SHAPES[Math.floor(Math.random() * SHAPES.length)], color: cols[Math.floor(Math.random() * cols.length)]}; }
+function genTray() {
+  for (let k = 0; k < 40; k++) { const t = [makePiece(), makePiece(), makePiece()]; if (t.some(p => anyFit(G.board, p))) return t; }
+  const fits = SHAPES.filter(s => anyFit(G.board, {cells: s}));
+  return [makePiece(fits[0] || SHAPES[0]), makePiece(), makePiece()];
+}
+function fullLines(b) {
+  const rows = [], cols = [];
+  for (let i = 0; i < 6; i++) { let r = true, c = true; for (let k = 0; k < 6; k++) { if (!b[i * 6 + k]) r = false; if (!b[k * 6 + i]) c = false; } if (r) rows.push(i); if (c) cols.push(i); }
+  return {rows, cols};
+}
+
+function startLevel(n) {
+  closeAllOv(); stopTimer();
+  G = {n, qs: pickQs(n), qi: 0, lives: 3, score: 0, correct: 0, wrong: 0, board: Array(36).fill(null), tray: [null, null, null], streak: 0, lines: 0, paused: false, over: false, busy: true, t0: performance.now(), pauseAt: 0, pausedMs: 0, raf: 0, cur: null};
+  show('s-game');
+  setTimeout(askQuestion, 550);
+}
+
+RENDER['s-game'] = () => {
+  const L = LV[G.n - 1];
+  $('#s-game').innerHTML = `<div class="gwrap">
+    <div class="glass hud" id="hud">
+      <div class="hrow"><button class="ib" data-act="pause" aria-label="Jeda">⏸</button>
+        <div class="lvname"><span class="title">LEVEL ${G.n}</span><small>${L.e} ${L.t}</small></div>
+        <button class="ib" data-act="sound" id="sndBtn" aria-label="Bunyi">${S.sound ? '🔊' : '🔇'}</button></div>
+      <div class="hrow2"><div class="lives" id="hLives"></div>
+        <div class="sc"><small>MARKAH</small><b id="hScore">0</b></div>
+        <div class="qc"><small>SOALAN</small><b id="hQ">1/5</b></div>
+        <div class="hav" id="hAv">${av(S.avatar).e}</div></div>
+    </div>
+    <div id="board">${'<div class="cell"></div>'.repeat(36)}</div>
+    <div id="tray"></div></div>`;
+  CELLS = [...document.querySelectorAll('#board .cell')];
+  layout(); hud(); renderBoard([]); renderTray(false);
+};
+function layout() {
+  const hudEl = $('#hud'); if (!hudEl || curScreen !== 's-game') return;
+  const H = window.innerHeight, W = window.innerWidth;
+  let bs = Math.min(W * .94, 480, (H - hudEl.offsetHeight - 66) * .75);
+  bs = Math.max(210, Math.floor(bs));
+  ROOT.style.setProperty('--bs', bs + 'px');
+  ROOT.style.setProperty('--tc', Math.floor(bs / 6 * .5) + 'px');
+}
+const TC = () => parseFloat(getComputedStyle(ROOT).getPropertyValue('--tc')) || 28;
+function hud() {
+  if (!G || !$('#hLives')) return;
+  $('#hLives').innerHTML = [0, 1, 2].map(i => `<span class="${i < G.lives ? '' : 'dead'}">❤️</span>`).join('');
+  $('#hScore').textContent = G.score;
+  $('#hQ').textContent = Math.min(G.qi + 1, 5) + '/5';
+}
+function addScore(v) { G.score += v; const s = $('#hScore'); if (s) { s.textContent = G.score; s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); } }
+function renderBoard(newI) {
+  G.board.forEach((col, i) => {
+    const el = CELLS[i]; if (!el) return;
+    if (col) { if (!el.firstChild || newI.includes(i)) el.innerHTML = `<div class="blk ${newI.includes(i) ? 'drop' : ''}" style="--c:${col}"></div>`; }
+    else if (el.firstChild) el.innerHTML = '';
+  });
+}
+function renderTray(anim) {
+  const s = TC(), tr = $('#tray'); if (!tr) return;
+  if (G.tray.every(p => !p)) { tr.innerHTML = `<div class="trayhint">${G.over ? '' : '🧪 Jawab soalan untuk dapat blok!'}</div>`; return; }
+  tr.innerHTML = G.tray.map((p, i) => {
+    if (!p) return `<div class="slot" data-i="${i}"></div>`;
+    const {rows, cols} = dims(p), fit = anyFit(G.board, p);
+    return `<div class="slot" data-i="${i}"><div class="piece ${anim ? 'in' : ''} ${fit ? '' : 'nofit'}" style="width:${cols * s}px;height:${rows * s}px;${anim ? `animation-delay:${i * .12}s` : ''}">${p.cells.map(([r, c]) => `<div class="blk" style="--c:${p.color};left:${c * s + 1}px;top:${r * s + 1}px;width:${s - 2}px;height:${s - 2}px"></div>`).join('')}</div></div>`;
+  }).join('');
+}
+
+/* --- seret & lepas (tetikus + sentuhan) --- */
+function startDrag(e) {
+  const slot = e.target.closest('.slot'); if (!slot || !G || G.busy || G.paused || G.over) return;
+  const idx = +slot.dataset.i, p = G.tray[idx]; if (!p) return;
+  e.preventDefault(); ac();
+  const c0 = CELLS[0].getBoundingClientRect(), c1 = CELLS[1].getBoundingClientRect();
+  const pitch = c1.left - c0.left, size = c0.width, {rows, cols} = dims(p);
+  const el = document.createElement('div'); el.className = 'drag';
+  el.style.width = (cols * pitch) + 'px'; el.style.height = (rows * pitch) + 'px';
+  el.innerHTML = p.cells.map(([r, c]) => `<div class="blk" style="--c:${p.color};left:${c * pitch}px;top:${r * pitch}px;width:${size}px;height:${size}px"></div>`).join('');
+  document.body.appendChild(el);
+  D = {idx, p, el, pitch, rows, cols, slot, ok: false, r: 0, c: 0, lift: e.pointerType === 'mouse' ? 0 : rows * pitch / 2 + pitch * 1.1};
+  slot.classList.add('lift');
+  dragMove(e);
+  window.addEventListener('pointermove', dragMove, {passive: false});
+  window.addEventListener('pointerup', dragEnd);
+  window.addEventListener('pointercancel', dragEnd);
+}
+function clearPv() { CELLS.forEach(c => c.classList.remove('pv', 'bad', 'line')); }
+function dragMove(e) {
+  if (!D) return; if (e.cancelable) e.preventDefault();
+  const w = D.cols * D.pitch, h = D.rows * D.pitch, x = e.clientX - w / 2, y = e.clientY - h / 2 - D.lift;
+  D.el.style.transform = `translate(${x}px,${y}px) scale(1.04)`;
+  const c0 = CELLS[0].getBoundingClientRect();
+  const col = Math.round((x - c0.left) / D.pitch), row = Math.round((y - c0.top) / D.pitch);
+  clearPv(); D.ok = false;
+  if (col > -D.cols && col < 6 && row > -D.rows && row < 6) {
+    const ok = canPlace(G.board, D.p, row, col); D.ok = ok; D.r = row; D.c = col;
+    D.p.cells.forEach(([dr, dc]) => { const rr = row + dr, cc = col + dc; if (rr >= 0 && rr < 6 && cc >= 0 && cc < 6) { const ce = CELLS[rr * 6 + cc]; ce.classList.add(ok ? 'pv' : 'bad'); ce.style.setProperty('--c', D.p.color); } });
+    if (ok) {
+      const b = G.board.slice(); D.p.cells.forEach(([dr, dc]) => b[(row + dr) * 6 + col + dc] = D.p.color);
+      const fl = fullLines(b);
+      fl.rows.forEach(r => { for (let k = 0; k < 6; k++) CELLS[r * 6 + k].classList.add('line'); });
+      fl.cols.forEach(c => { for (let k = 0; k < 6; k++) CELLS[k * 6 + c].classList.add('line'); });
+    }
+  }
+}
+function dragEnd() {
+  window.removeEventListener('pointermove', dragMove); window.removeEventListener('pointerup', dragEnd); window.removeEventListener('pointercancel', dragEnd);
+  if (!D) return; const d = D; D = null; clearPv();
+  if (d.ok && !G.over) { d.el.remove(); place(d.idx, d.r, d.c); return; }
+  const sr = d.slot.getBoundingClientRect(), w = d.cols * d.pitch, h = d.rows * d.pitch;
+  d.el.style.transition = 'transform .25s ease';
+  d.el.style.transform = `translate(${sr.left + sr.width / 2 - w / 2}px,${sr.top + sr.height / 2 - h / 2}px) scale(.5)`;
+  setTimeout(() => { d.el.remove(); d.slot.classList.remove('lift'); }, 260);
+}
+
+function place(idx, r, c) {
+  const p = G.tray[idx], newI = [];
+  p.cells.forEach(([dr, dc]) => { const i = (r + dr) * 6 + c + dc; G.board[i] = p.color; newI.push(i); });
+  G.tray[idx] = null; addScore(p.cells.length * 10); SFX.place();
+  renderBoard(newI); renderTray(false);
+  const {rows, cols} = fullLines(G.board), n = rows.length + cols.length;
+  if (!n) { G.streak = 0; afterPlace(); return; }
+  G.busy = true; G.streak++;
+  const pts = n === 1 ? 100 : n === 2 ? 250 : n === 3 ? 500 : 500 + (n - 3) * 250;
+  const bonus = G.streak > 1 ? 50 * (G.streak - 1) : 0;
+  setTimeout(() => {
+    const idxs = new Set();
+    rows.forEach(rr => { for (let k = 0; k < 6; k++) idxs.add(rr * 6 + k); });
+    cols.forEach(cc => { for (let k = 0; k < 6; k++) idxs.add(k * 6 + cc); });
+    idxs.forEach(i => { const b = CELLS[i].firstChild; if (b) b.classList.add('clear'); const rc = CELLS[i].getBoundingClientRect(); burst(rc.left + rc.width / 2, rc.top + rc.height / 2, G.board[i]); });
+    SFX.pop(); shakeApp();
+    const br = $('#board').getBoundingClientRect();
+    floatText(n > 1 ? `${n} BARIS! +${pts}` : `+${pts}`, br.left + br.width / 2, br.top + br.height / 2);
+    if (bonus) setTimeout(() => floatText(`COMBO x${G.streak - 1}! +${bonus}`, br.left + br.width / 2, br.top + br.height / 2 + 40, 'combo'), 250);
+    addScore(pts + bonus); G.lines += n; S.stats.lines += n;
+    if (G.streak - 1 > S.stats.maxCombo) S.stats.maxCombo = G.streak - 1;
+    checkBadges();
+    setTimeout(() => { idxs.forEach(i => G.board[i] = null); renderBoard([]); G.busy = false; renderTray(false); afterPlace(); }, 400);
+  }, 170);
+}
+function afterPlace() {
+  if (G.over) return;
+  if (G.tray.every(x => !x)) {
+    G.qi++; renderTray(false);
+    if (G.qi >= 5) { G.busy = true; setTimeout(finishLevel, 600); }
+    else { G.busy = true; setTimeout(askQuestion, 600); }
+    return;
+  }
+  if (!G.tray.some(p => p && anyFit(G.board, p))) { G.busy = true; setTimeout(() => gameOver('Tiada ruang untuk meletakkan blok!'), 700); }
+}
+
+/* --- soalan --- */
+function askQuestion() {
+  if (!G || G.over) return;
+  G.busy = true; hud();
+  const q = G.qs[G.qi], L = 'ABCD';
+  const opts = shuffle(L.split('').map(k => ({t: q.pilihan[k], ok: k === q.jawapan})));
+  G.cur = {q, opts, done: false};
+  $('#ov-q').innerHTML = `<div class="glass card" id="qcard">
+    <div class="qtop"><span class="chip">❓ Soalan ${G.qi + 1}/5</span><span class="chip c2">${q.topik}</span><span class="sp"></span><button class="ib sm" data-act="pause" aria-label="Jeda">⏸</button></div>
+    <div class="tbar"><div id="tfill"></div></div><div class="tnum">⏱ <span id="tnum">20</span> saat</div>
+    <h3 class="qtext">${q.soalan}</h3>
+    <div class="opts">${opts.map((o, i) => `<button class="btn opt" style="--bc:${OPTC[i]}" data-act="ans" data-v="${i}"><span class="lt">${L[i]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div id="qexp"></div></div>`;
+  openOv('ov-q'); startTimer();
+}
+function startTimer() {
+  stopTimer(); G.tLeft = 20; G.tLast = performance.now(); let lastSec = 20;
+  const loop = now => {
+    if (!G || G.over || !G.cur || G.cur.done) return;
+    if (!G.paused) G.tLeft -= (now - G.tLast) / 1000;
+    G.tLast = now;
+    const tl = Math.max(0, G.tLeft), f = $('#tfill'), tn = $('#tnum');
+    if (f) { f.style.width = (tl / 20 * 100) + '%'; f.style.background = tl > 10 ? '#00E676' : tl > 5 ? '#FFD600' : '#FF1744'; f.style.color = f.style.background; }
+    const sec = Math.ceil(tl); if (tn) tn.textContent = sec;
+    if (sec !== lastSec) { lastSec = sec; if (sec <= 5 && sec > 0) SFX.tick(); }
+    if (G.tLeft <= 0) { timeUp(); return; }
+    G.raf = requestAnimationFrame(loop);
+  };
+  G.raf = requestAnimationFrame(loop);
+}
+function stopTimer() { if (G && G.raf) cancelAnimationFrame(G.raf); }
+function markOpts(chosen) {
+  const okI = G.cur.opts.findIndex(o => o.ok);
+  document.querySelectorAll('#ov-q .opt').forEach((b, k) => { b.disabled = true; b.classList.add(k === okI ? 'ok' : k === chosen ? 'no' : 'dim'); });
+  return okI;
+}
+function answer(i) {
+  const C = G && G.cur; if (!C || C.done || G.paused) return;
+  C.done = true; stopTimer();
+  const okI = markOpts(i), btn = document.querySelectorAll('#ov-q .opt')[i];
+  if (i === okI) {
+    G.correct++; S.stats.correct++; addScore(10); SFX.yay();
+    const r = btn.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, 80); starFly(btn);
+    const ha = $('#hAv'); ha.classList.remove('jump'); void ha.offsetWidth; ha.classList.add('jump');
+    $('#qexp').innerHTML = `<div class="good">🎉 BETUL! Hebat! +10 mata & 3 blok baru!</div>`;
+    checkBadges();
+    setTimeout(() => {
+      if (!G || G.over) return;
+      closeOv('ov-q'); G.tray = genTray(); renderTray(true); SFX.drop(); G.busy = false;
+      if (!G.tray.some(p => anyFit(G.board, p))) { G.busy = true; setTimeout(() => gameOver('Tiada ruang untuk meletakkan blok!'), 700); }
+    }, 1400);
+  } else wrongAns(okI, false);
+}
+function timeUp() { const C = G.cur; if (!C || C.done) return; C.done = true; wrongAns(markOpts(-1), true); }
+function wrongAns(okI, timeout) {
+  G.wrong++; G.lives--; hud(); SFX.wrong(); shakeApp();
+  const card = $('#qcard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  const q = G.cur.q;
+  $('#qexp').innerHTML = `<div class="exp"><div class="ee">${q.emoji}</div><div><b>${timeout ? '⏰ Masa tamat!' : '❌ Alamak, salah!'}</b>
+    <p>Jawapan betul: <span class="hl">${G.cur.opts[okI].t}</span></p><p class="pen">💡 ${q.penerangan}</p></div></div>
+    <button class="btn full" style="--bc:#7C4DFF;margin-top:14px" data-act="contQ">${G.lives <= 0 ? 'LIHAT KEPUTUSAN' : 'TERUSKAN ➜'}</button>`;
+  setTimeout(() => { const e = $('#qexp'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }, 100);
+}
+function starFly(from) {
+  const a = from.getBoundingClientRect(), t = $('#hScore'); if (!t) return;
+  const b = t.getBoundingClientRect(), sx = a.left + a.width / 2, sy = a.top + a.height / 2, dx = b.left + b.width / 2 - sx, dy = b.top + b.height / 2 - sy;
+  for (let k = 0; k < 5; k++) {
+    const s = document.createElement('div'); s.className = 'flystar'; s.textContent = '⭐'; s.style.left = sx + 'px'; s.style.top = sy + 'px'; document.body.appendChild(s);
+    const an = s.animate([
+      {transform: 'translate(-50%,-50%) scale(.5)', opacity: 1},
+      {transform: `translate(calc(-50% + ${dx * .3 + (k - 2) * 34}px),calc(-50% + ${dy * .3 - 50}px)) scale(1.4)`, opacity: 1, offset: .4},
+      {transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.4)`, opacity: .8}
+    ], {duration: 850 + k * 90, easing: 'ease-in-out', fill: 'forwards'});
+    an.onfinish = () => s.remove();
+  }
+}
+function contQ() {
+  closeOv('ov-q'); if (!G || G.over) return;
+  G.qi++; G.cur = null;
+  if (G.lives <= 0) gameOver('Nyawa sudah habis!');
+  else if (G.qi >= 5) finishLevel();
+  else { hud(); setTimeout(askQuestion, 350); }
+}
+
+/* --- tamat --- */
+function elapsed() { return Math.round((performance.now() - G.t0 - G.pausedMs) / 1000); }
+const fmtT = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function gameOver(reason) {
+  if (!G || G.over) return; G.over = true; stopTimer(); closeOv('ov-q');
+  S.stats.games++; checkBadges(); save(); SFX.over();
+  $('#ov-over').innerHTML = `<div class="glass card" style="text-align:center">
+    <div class="ovt">😵</div><h2 class="title" style="font-size:42px">GAME OVER</h2>
+    <p style="color:#FFCDD2;margin:6px 0 0">${reason}</p>
+    <div class="res"><div class="stat"><b>${G.score}</b><small>Markah</small></div><div class="stat"><b>${G.correct}/${G.wrong}</b><small>Betul / Salah</small></div></div>
+    <div class="menu"><button class="btn b-play full" data-act="retry">🔄 TRY AGAIN</button><button class="btn full" style="--bc:#5C6BC0" data-act="quitHome">🏠 HOME</button></div></div>`;
+  openOv('ov-over');
+}
+let RES = null;
+function finishLevel() {
+  if (!G || G.over) return; G.over = true; stopTimer();
+  const n = G.n, tot = G.correct + G.wrong, acc = tot ? Math.round(G.correct / tot * 100) : 0;
+  const hitT = G.score >= target(n), hitA = acc >= 90;
+  const stars = 1 + (hitT ? 1 : 0) + (hitA ? 1 : 0);
+  const prev = S.levels[n] || {}, first = !prev.done;
+  S.levels[n] = {done: true, stars: Math.max(prev.stars || 0, stars), best: Math.max(prev.best || 0, G.score)};
+  let coins = stars * 10 + (first ? 20 : 0);
+  const rewards = [];
+  if (n % 10 === 0 && !S.rewards.includes(n)) {   // ganjaran setiap 10 level
+    S.rewards.push(n); coins += 100;
+    AVATARS.filter(a => a.req === n).forEach(a => { if (!S.avatars.includes(a.id)) S.avatars.push(a.id); rewards.push(`${a.e} Avatar baru: ${a.n}`); });
+    Object.entries(THEMES).filter(([, t]) => t.req === n).forEach(([k, t]) => { if (!S.themes.includes(k)) S.themes.push(k); rewards.push(`🎨 Tema blok baru: ${t.n}`); });
+    rewards.push('🏅 Lencana: Saintis Tahun 1');
+  }
+  S.coins += coins; S.stats.games++;
+  checkBadges(); save();
+  RES = {n, score: G.score, correct: G.correct, wrong: G.wrong, acc, stars, time: elapsed(), coins, rewards, hitT, hitA};
+  show('s-res'); SFX.win(); confettiRain();
+}
+RENDER['s-res'] = () => {
+  const R = RES, a = av(S.avatar);
+  $('#s-res').innerHTML = `<div class="wrap" style="text-align:center">
+    <div class="trophyWrap"><div class="rays"></div><div class="trophy">🏆</div></div>
+    <h2 class="title" style="font-size:clamp(34px,10vw,46px)">LEVEL ${R.n} SELESAI!</h2>
+    <div class="stars3">${[1, 2, 3].map(i => `<span class="st ${i <= R.stars ? 'on' : ''}" style="animation-delay:${i * .3}s">★</span>`).join('')}</div>
+    <div class="glass pad">
+      <div class="who"><span class="hav">${a.e}</span>${esc(S.profile.nama)}</div>
+      <div class="res">
+        <div class="stat"><b>${R.score}</b><small>Markah</small></div>
+        <div class="stat"><b>${R.acc}%</b><small>Ketepatan</small></div>
+        <div class="stat"><b>✅ ${R.correct}</b><small>Betul</small></div>
+        <div class="stat"><b>❌ ${R.wrong}</b><small>Salah</small></div>
+        <div class="stat"><b>⏱ ${fmtT(R.time)}</b><small>Masa</small></div>
+        <div class="stat"><b>🪙 +${R.coins}</b><small>Syiling</small></div>
+      </div>
+      <div class="crit"><span class="y">⭐ Tamat level ✓</span><br>
+        <span class="${R.hitT ? 'y' : ''}">⭐⭐ Markah sasaran ${target(R.n)} ${R.hitT ? '✓' : '✗'}</span><br>
+        <span class="${R.hitA ? 'y' : ''}">⭐⭐⭐ Ketepatan 90% ke atas ${R.hitA ? '✓' : '✗'}</span></div>
+    </div>
+    ${R.rewards.length ? `<div class="reward"><div class="title" style="font-size:26px">🎁 GANJARAN BARU!</div>${R.rewards.map(x => `<div style="margin-top:6px">${x}</div>`).join('')}</div>` : ''}
+    <div class="btnrow">
+      <button class="btn" style="--bc:#00C853" data-act="next">${R.n < MAXLV ? 'NEXT ➜' : '🗺️ MAP'}</button>
+      <button class="btn" style="--bc:#FF6D00" data-act="retry">🔄 RETRY</button>
+      <button class="btn" style="--bc:#5C6BC0" data-act="quitHome">🏠 HOME</button>
+    </div></div>`;
+};
+
+function checkBadges() {
+  const add = id => { if (!S.badges.includes(id)) { S.badges.push(id); const b = BADGES.find(x => x.id === id); setTimeout(() => toast(`${b.e} Lencana baru: ${b.n}!`), 300); } };
+  if (isDone(1)) add('first');
+  if (S.stats.lines >= 10) add('lines10');
+  if (Object.values(S.levels).some(l => l.stars === 3)) add('star3');
+  if (S.stats.maxCombo >= 1) add('combo');
+  if (S.stats.correct >= 25) add('correct25');
+  if (isDone(10)) add('tahun1');
+}
+
+/* ---------- TINDAKAN BUTANG ---------- */
+const ACT = {
+  home: () => show('s-home'),
+  map: () => show('s-map'),
+  ach: () => show('s-ach'),
+  how: () => show('s-how'),
+  editProfile: () => show('s-reg'),
+  tahun: v => { tmpTahun = v; document.querySelectorAll('#segT .segb').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
+  pickAv: v => { if (!S.avatars.includes(v)) return toast('🔒 Avatar ini belum dibuka'); tmpAv = v; document.querySelectorAll('#regAv .avb').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
+  register: () => {
+    const nama = $('#fNama').value.trim(), kelas = $('#fKelas').value.trim();
+    if (!nama) { $('#fErr').textContent = 'Sila masukkan nama kamu.'; return; }
+    if (!kelas) { $('#fErr').textContent = 'Sila masukkan kelas kamu.'; return; }
+    S.profile = {nama, kelas, tahun: tmpTahun}; S.avatar = tmpAv; save();
+    toast(`👋 Selamat datang, ${nama}!`); show('s-home');
+  },
+  avatar: () => { $('#ov-av').innerHTML = `<div class="glass card"><h2 class="title h2" style="margin-bottom:12px">Pilih Avatar</h2><div class="avgrid">${avatarGrid(S.avatar, 'setAv')}</div><button class="btn full" style="--bc:#5C6BC0;margin-top:16px" data-act="closeAv">TUTUP</button></div>`; openOv('ov-av'); },
+  closeAv: () => closeOv('ov-av'),
+  setAv: v => { if (!S.avatars.includes(v)) return toast('🔒 Tamatkan Level 10 untuk buka avatar ini'); S.avatar = v; save(); closeOv('ov-av'); toast(`${av(v).e} Avatar ditukar!`); if (RENDER[curScreen] && curScreen !== 's-game') RENDER[curScreen](); },
+  theme: v => { if (!S.themes.includes(v)) return toast('🔒 Tamatkan Level 10 untuk buka tema ini'); S.theme = v; save(); RENDER['s-ach'](); toast('🎨 Tema blok ditukar!'); },
+  sound: () => {
+    S.sound = !S.sound; save(); if (S.sound) SFX.click();
+    if (curScreen === 's-home') RENDER['s-home']();
+    const b = $('#sndBtn'); if (b) b.textContent = S.sound ? '🔊' : '🔇';
+    const pb = $('#pSnd'); if (pb) pb.textContent = S.sound ? '🔊 BUNYI: ON' : '🔇 BUNYI: OFF';
+  },
+  play: () => {
+    for (let n = 1; n <= MAXLV; n++) if (isOpen(n) && !isDone(n)) return startLevel(n);
+    show('s-map'); toast('🎉 Semua level selesai! Cuba dapatkan 3 bintang.');
+  },
+  lvl: v => { const n = +v; if (isOpen(n)) startLevel(n); else toast(`🔒 Tamatkan Level ${n - 1} dahulu!`); },
+  ans: v => answer(+v),
+  contQ: () => contQ(),
+  pause: () => {
+    if (!G || G.over || G.paused) return; G.paused = true; G.pauseAt = performance.now();
+    $('#ov-pause').innerHTML = `<div class="glass card" style="text-align:center"><div class="ovt">⏸</div><h2 class="title" style="font-size:40px">JEDA</h2>
+      <div class="menu"><button class="btn b-play full" data-act="resume">▶ SAMBUNG</button>
+      <button class="btn full" style="--bc:#00B8D4" data-act="sound" id="pSnd">${S.sound ? '🔊 BUNYI: ON' : '🔇 BUNYI: OFF'}</button>
+      <button class="btn full" style="--bc:#FF6D00" data-act="retry">🔄 ULANG LEVEL</button>
+      <button class="btn full" style="--bc:#5C6BC0" data-act="quitHome">🏠 HOME</button></div></div>`;
+    openOv('ov-pause');
+  },
+  resume: () => { if (!G) return; closeOv('ov-pause'); G.pausedMs += performance.now() - G.pauseAt; G.paused = false; G.tLast = performance.now(); },
+  retry: () => startLevel(G ? G.n : 1),
+  next: () => { if (RES && RES.n < MAXLV) startLevel(RES.n + 1); else show('s-map'); },
+  quitHome: () => { if (G) { stopTimer(); G.over = true; } closeAllOv(); show('s-home'); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act; if (!ACT[a]) return;
+  if (a !== 'sound' && a !== 'ans') SFX.click();
+  ACT[a](b.dataset.v, b);
+});
+document.addEventListener('pointerdown', e => { if (e.target.closest('#tray')) startDrag(e); });
+document.addEventListener('keydown', e => {
+  if ($('#ov-q').classList.contains('on') && G && G.cur && !G.cur.done) { const i = 'abcd1234'.indexOf(e.key.toLowerCase()); if (i >= 0) answer(i % 4); }
+});
+let rzT = 0;
+window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { sizeC(); if (curScreen === 's-game' && G) { layout(); renderTray(false); } }, 120); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && curScreen === 's-game' && G && !G.over && !G.paused) ACT.pause(); });
+
+/* ---------- MULA ---------- */
+sizeC(); requestAnimationFrame(bgLoop);
+show(S.profile ? 's-home' : 's-reg');
+}
+</script>
+</body>
+</html>
